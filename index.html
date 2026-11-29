@@ -53,6 +53,8 @@
   <link rel="stylesheet" href="/assets/css/site-core.css">
   <link rel="stylesheet" href="/assets/css/site-panels.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="/assets/css/site-panels.css"></noscript>
+  <!-- P2: 禁用 JS 时隐藏 splash 遮罩，避免用户被永久卡在开启页 -->
+  <noscript><style>#ink-landing-mask{display:none !important}</style></noscript>
   <!-- P0-3: crypto-js/xlsx 改为按需动态加载（本地 /assets/vendor/），首屏不再阻塞 -->
 <script defer src="/assets/js/site.js"></script>
 
@@ -216,7 +218,7 @@
           <button type="button" class="nav-link" onclick="if(window.__luoboOpenQuiz)window.__luoboOpenQuiz();" style="display:block;width:100%;padding:8px 18px;color:var(--ink);font-size:14px;white-space:nowrap;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit">🎭 你是哪位棋手</button>
           <button type="button" class="nav-link" onclick="if(window.__luoboOpenMasterMap)window.__luoboOpenMasterMap();" style="display:block;width:100%;padding:8px 18px;color:var(--ink);font-size:14px;white-space:nowrap;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit">🌟 大师星图</button>
           <a href="#concentration-test" class="nav-link nav-toggle" data-target="concentration-test" style="display:block;padding:8px 18px;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap">⚡ 专注力测试</a>
-          <a href="/thinking-toolbox.html" class="nav-link" style="display:block;padding:8px 18px;color:var(--seal);text-decoration:none;font-size:14px;white-space:nowrap;font-weight:600">🧰 思维工具箱 <span style="font-size:9px;background:var(--seal);color:#fff;padding:1px 4px;border-radius:6px;margin-left:2px">NEW</span></a>
+          <a href="/thinking-toolbox.html" class="nav-link" style="display:block;padding:8px 18px;color:var(--seal);text-decoration:none;font-size:14px;white-space:nowrap;font-weight:600">🧰 思维训练室 <span style="font-size:9px;background:var(--seal);color:#fff;padding:1px 4px;border-radius:6px;margin-left:2px">NEW</span></a>
         </div>
       </div>
     </nav>
@@ -3861,7 +3863,7 @@ AI 是训练工具，不是老师替身<br>
       <a href="#ability-test" class="nav-toggle" data-target="ability-test">能力测试</a>
       <a href="#brain-training" class="nav-toggle" data-target="brain-training">🧠 思维训练</a>
       <a href="#concentration-test" class="nav-toggle" data-target="concentration-test" style="color:var(--seal);font-weight:600">⚡ 专注力测试</a>
-      <a href="/thinking-toolbox.html" style="color:var(--seal);font-weight:600">🧰 思维工具箱 <span style="font-size:10px;background:var(--seal);color:#fff;padding:1px 6px;border-radius:8px;margin-left:2px;letter-spacing:.05em">NEW</span></a>
+      <a href="/thinking-toolbox.html" style="color:var(--seal);font-weight:600">🧰 思维训练室 <span style="font-size:10px;background:var(--seal);color:#fff;padding:1px 6px;border-radius:8px;margin-left:2px;letter-spacing:.05em">NEW</span></a>
     </div>
   </div>
 
@@ -3889,7 +3891,7 @@ AI 是训练工具，不是老师替身<br>
       <div class="sidenav-group-items" style="display:none;padding-left:4px;">
         <a href="#ability-test" class="nav-toggle" data-target="ability-test">能力测试</a>
         <a href="#concentration-test" class="nav-toggle" data-target="concentration-test" style="color:var(--seal);font-weight:600">⚡ 专注力测试</a>
-        <a href="/thinking-toolbox.html" style="color:var(--seal);font-weight:600"> 思维工具箱 <span style="font-size:10px;background:var(--seal);color:#fff;padding:1px 6px;border-radius:8px;margin-left:2px;letter-spacing:.05em">NEW</span></a>
+        <a href="/thinking-toolbox.html" style="color:var(--seal);font-weight:600"> 思维训练室 <span style="font-size:10px;background:var(--seal);color:#fff;padding:1px 6px;border-radius:8px;margin-left:2px;letter-spacing:.05em">NEW</span></a>
       </div>
     </div>
     <div class="sidenav-group" style="margin-top:10px;">
@@ -3926,9 +3928,9 @@ AI 是训练工具，不是老师替身<br>
       <svg class="ico tb-ico" aria-hidden="true"><use href="#i-books"/></svg>
       <span class="mobile-tabbar-label">学习园地</span>
     </a>
-    <a href="/thinking-toolbox.html" data-tab="toolbox" aria-label="思维工具箱">
+    <a href="/thinking-toolbox.html" data-tab="toolbox" aria-label="思维训练室">
       <svg class="ico tb-ico" aria-hidden="true"><use href="#i-toolbox"/></svg>
-      <span class="mobile-tabbar-label">思维工具箱</span>
+      <span class="mobile-tabbar-label">思维训练室</span>
     </a>
     <a href="#brain-training" data-tab="brain" class="nav-toggle" data-target="brain-training" aria-label="思维训练">
       <svg class="ico tb-ico" aria-hidden="true"><use href="#i-board"/></svg>
@@ -3959,7 +3961,7 @@ AI 是训练工具，不是老师替身<br>
   <div class="ink-title">落子如晓雨</div>
   <canvas id="ink-canvas" width="400" height="400"></canvas>
   <div class="ink-sub">一白一黑，一手一心</div>
-  <button class="ink-skip" id="ink-skip-btn">&#36339;&#36807; &#8250;</button>
+  <button class="ink-skip" id="ink-skip-btn">跳过 &#8250;</button>
   <div class="ink-brand">萝卜干围棋教育</div>
 </div>
 
@@ -3970,16 +3972,16 @@ AI 是训练工具，不是老师替身<br>
 <div id="hb-mask" role="dialog" aria-label="pocket board" aria-hidden="true">
   <div id="hb-panel">
     <div class="hb-head">
-      <div class="hb-badge">&#24425;&#34507; &middot; Ctrl+Alt+G</div>
+      <div class="hb-badge">彩蛋 · Ctrl+Alt+G</div>
     </div>
     <canvas id="hb-canvas" width="360" height="360"></canvas>
-    <div class="hb-status" id="hb-status"><span class="hb-turn-dot" id="hb-turn-dot"></span><span id="hb-turn-text">&#40657;&#26041;&#26469;&#20102;</span> &middot; &#25163;&#25968;&#65306;<span id="hb-move-count">0</span></div>
+    <div class="hb-status" id="hb-status"><span class="hb-turn-dot" id="hb-turn-dot"></span><span id="hb-turn-text">黑方来了</span> · 手数：<span id="hb-move-count">0</span></div>
     <div class="hb-btns">
-      <button class="hb-btn" id="hb-undo">&#24735; &middot; &#25764;&#19968;&#25163;</button>
-      <button class="hb-btn" id="hb-clear">&#25087; &middot; &#37325;&#26469;</button>
-      <button class="hb-btn hb-close" id="hb-close-btn">&#25910; &middot; &#20851;&#38381;</button>
+      <button class="hb-btn" id="hb-undo">悔 · 撤一手</button>
+      <button class="hb-btn" id="hb-clear">弈 · 重来</button>
+      <button class="hb-btn hb-close" id="hb-close-btn">收 · 关闭</button>
     </div>
-    <div class="hb-hint">&#28857;&#20132;&#21449;&#28857;&#33853;&#23376;&#65292;&#40657;&#30333;&#33258;&#21160;&#20132;&#26367;&#65307;ESC &#20851;&#38381;</div>
+    <div class="hb-hint">点交叉点落子，黑白自动交替；ESC 关闭</div>
   </div>
 </div>
 

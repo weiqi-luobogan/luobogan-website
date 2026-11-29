@@ -1148,7 +1148,7 @@ function hideParentGuide(){
   function renderQ(){
     var q=QUESTIONS[idx];
     var pct=Math.round((idx/QUESTIONS.length)*100);
-    var html='<div class="q-head"><div class="q-title">&#20320;&#26159;&#21738;&#20301;&#26827;&#25163;&#65311;</div><div class="q-subtitle">8&#38788;&#23567;&#39064; &middot; &#25214;&#21040;&#20320;&#30340;&#26827;&#39118;&#22823;&#24072;</div></div>';
+    var html='<div class="q-head"><div class="q-title">你是哪位棋手？</div><div class="q-subtitle">'+QUESTIONS.length+' 道小题 · 找到你的棋风大师</div></div>';
     html+='<div class="q-progress"><div class="q-progress-bar" style="width:'+pct+'%"></div></div>';
     html+='<div class="q-num">Q'+(idx+1)+' / '+QUESTIONS.length+'</div>';
     html+='<div class="q-question">'+esc(q.q)+'</div>';
@@ -1176,15 +1176,15 @@ function hideParentGuide(){
   function renderResult(){
     var mid=pickWinner();
     var m=MASTERS[mid];
-    var html='<div class="q-head"><div class="q-result-title">&#20320;&#26159;&#8230;&#8230;</div><div class="q-result-name">'+esc(m.name)+'</div><div class="q-result-alias">'+esc(m.alias)+'</div></div>';
+    var html='<div class="q-head"><div class="q-result-title">你是……</div><div class="q-result-name">'+esc(m.name)+'</div><div class="q-result-alias">'+esc(m.alias)+'</div></div>';
     html+='<div class="q-result-keys">';
     for(var i=0;i<m.keys.length;i++){html+='<span class="q-key">'+esc(m.keys[i])+'</span>';}
     html+='</div>';
     html+='<div class="q-result-intro">'+esc(m.intro)+'</div>';
-    html+='<div class="q-result-style">&#26827;&#39118;&#65306;'+esc(m.style)+'</div>';
+    html+='<div class="q-result-style">棋风：'+esc(m.style)+'</div>';
     html+='<div class="q-result-action">'+esc(m.action)+'</div>';
-    html+='<div class="q-cta"><div class="q-cta-text">&#33832;&#21340;&#24178;&#22260;&#26827;&#25945;&#32946; &middot; &#25307;&#29983;&#20808;&#28155;&#28216;&#25103;&#21592;&#24494;&#20449;</div><div class="q-cta-wx">'+CONTACT_WX+'</div></div>';
-    html+='<div class="q-btns"><button class="q-btn" id="q-again">&#37325;&#26469;&#19968;&#27425;</button><button class="q-btn q-primary" id="q-share">&#29983;&#25104;&#20998;&#20139;&#22270;</button></div>';
+    html+='<div class="q-cta"><div class="q-cta-text">萝卜干围棋教育 · 招生先添游戏员微信</div><div class="q-cta-wx">'+CONTACT_WX+'</div></div>';
+    html+='<div class="q-btns"><button class="q-btn" id="q-again">重来一次</button><button class="q-btn q-primary" id="q-share">生成分享图</button></div>';
     body.innerHTML=html;
     document.getElementById('q-again').addEventListener('click',function(){reset();renderQ();});
     document.getElementById('q-share').addEventListener('click',function(){makeShareImage(m);});
@@ -1331,7 +1331,7 @@ function hideParentGuide(){
       parts.push('<line x1="'+xLabel+'" y1="'+(padT-8)+'" x2="'+xLabel+'" y2="'+(H-padB+4)+'" stroke="rgba(120,90,50,.1)" stroke-width="1"/>');
     }
     parts.push('<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="rgba(120,90,50,.5)" stroke-width="1.2"/>');
-    parts.push('<text x="'+(W/2)+'" y="'+(H-padB+26)+'" font-size="12" fill="#8a7042" text-anchor="middle" font-family="KaiTi,serif" letter-spacing="4">&#8592; &#26102;&#20195; &#8594;</text>');
+    parts.push('<text x="'+(W/2)+'" y="'+(H-padB+26)+'" font-size="12" fill="#8a7042" text-anchor="middle" font-family="KaiTi,serif" letter-spacing="4">← 时代 →</text>');
     var g=grouped(dataset);
     for(var k in g){
       var arr=g[k];
