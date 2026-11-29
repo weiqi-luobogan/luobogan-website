@@ -1462,7 +1462,7 @@
           <ul>
             <li>3×3（8-puzzle）：入门难度，5~30 步可解，适合小朋友。</li>
             <li>4×4（15-puzzle）：经典款，需要更多规划步数，通常 50-100 步。</li>
-            <li>训练点：空间规划、逆向思维、耐心。围棋常见的"读几步棋"能力同源。</li>
+            <li>训练点：空间规划、逆向思维、耐心。与围棋常见的"读几步棋"能力同源。</li>
           </ul>
           <p class="hl" style="margin-top:12px">数据参考（3×3 完成用时）</p>
           <table class="brain-ref-table"><thead><tr><th>水平</th><th>优秀</th><th>良好</th><th>一般</th></tr></thead>
