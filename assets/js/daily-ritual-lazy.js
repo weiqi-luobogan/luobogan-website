@@ -528,7 +528,7 @@
     ctx.fillStyle = '#a08b5c';
     ctx.font = '14px "PingFang SC",sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('萝卜干聊围棋教育 · 每日棋事簿', W/2, H-70);
+    ctx.fillText('萝卜干围棋教育 · 每日棋事簿', W/2, H-70);
 
     // 下载
     canvas.toBlob(function(blob) {
@@ -595,7 +595,7 @@
     ctx.fillStyle = '#a08b5c';
     ctx.font = '14px "PingFang SC",sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('萝卜干聊围棋教育 · 每日棋事簿', W/2, H-90);
+    ctx.fillText('萝卜干围棋教育 · 每日棋事簿', W/2, H-90);
     ctx.fillStyle = '#8a7550';
     ctx.font = '12px "PingFang SC",sans-serif';
     ctx.fillText(_todayLabel(), W/2, H-68);

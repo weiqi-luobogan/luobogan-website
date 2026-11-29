@@ -268,9 +268,9 @@
           '<circle cx="0" cy="0" r="' + (stampR - 4) + '" fill="none" stroke="#f8f5ef" stroke-width="2.5"/>' +
           // 内环细线
           '<circle cx="0" cy="0" r="' + (stampR - 22) + '" fill="none" stroke="#f8f5ef" stroke-width="0.8"/>' +
-          // 环形文字：萝卜干聊围棋教育（8字均匀分布）
+          // 环形文字：萝卜干围棋教育（8字均匀分布）
           '<text fill="#f8f5ef" font-size="12.5" font-family="\'Noto Serif SC\', serif" font-weight="900" letter-spacing="18">' +
-            '<textPath href="#stamp-path" startOffset="6.25%">萝卜干聊围棋教育</textPath>' +
+            '<textPath href="#stamp-path" startOffset="6.25%">萝卜干围棋教育</textPath>' +
           '</text>' +
           // 中心五角星（传统印章元素）
           '<path d="M 0,-15 L 4.4,-4.6 15.5,-4.6 6.6,2 10,12.6 0,6 -10,12.6 -6.6,2 -15.5,-4.6 -4.4,-4.6 Z" fill="#f8f5ef"/>' +

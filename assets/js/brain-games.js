@@ -1069,7 +1069,7 @@
           <ul>
             <li>60 秒内答对越多越好，答错扣 3 分，答对得 10 分。</li>
             <li>训练点：抑制"读字"的自动化反应，专注视觉信号。</li>
-            <li>围棋教学中对应"看清楚棋型再落子，不被本能定式带跑"。</li>
+            <li>围棋教学中对应"看清楚棋形再落子，不被本能定式带跑"。</li>
           </ul>
           <p class="hl" style="margin-top:12px">数据参考（60秒内答对数）</p>
           <table class="brain-ref-table"><thead><tr><th>水平</th><th>优秀</th><th>良好</th><th>一般</th></tr></thead>

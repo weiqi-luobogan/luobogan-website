@@ -853,7 +853,7 @@ font-size:13px;border:1px solid var(--line,#d9c9a0);background:#fff;color:#5a4a2
           </div>
           <!-- 右：CTA -->
           <div style="flex:0 0 auto">
-            <button type="button" onclick="if(typeof window.openSection==='function'){window.openSection('concentration-test');}" style="background:#8b3a3a;color:#fff;border:none;padding:14px 32px;cursor:pointer;font-family:inherit;font-size:1rem;letter-spacing:.1em;border-radius:4px;min-height:48px;white-space:nowrap;font-weight:600;box-shadow:0 2px 6px rgba(139,58,58,.2)">开始测试 →</button>
+            <button type="button" onclick="window.location.href='/#concentration-test';" style="background:#8b3a3a;color:#fff;border:none;padding:14px 32px;cursor:pointer;font-family:inherit;font-size:1rem;letter-spacing:.1em;border-radius:4px;min-height:48px;white-space:nowrap;font-weight:600;box-shadow:0 2px 6px rgba(139,58,58,.2)">开始测试 →</button>
           </div>
         </div>
         <!-- 数据可视化条 -->
@@ -2004,7 +2004,7 @@ font-size:13px;border:1px solid var(--line,#d9c9a0);background:#fff;color:#5a4a2
           <ul>
             <li>60 秒内答对越多越好，答错扣 3 分，答对得 10 分。</li>
             <li>训练点：抑制"读字"的自动化反应，专注视觉信号。</li>
-            <li>围棋教学中对应"看清楚棋型再落子，不被本能定式带跑"。</li>
+            <li>围棋教学中对应"看清楚棋形再落子，不被本能定式带跑"。</li>
           </ul>
           <p class="hl" style="margin-top:12px">数据参考（60秒内答对数）</p>
           <table class="brain-ref-table"><thead><tr><th>水平</th><th>优秀</th><th>良好</th><th>一般</th></tr></thead>
@@ -2961,9 +2961,9 @@ i)=>{
         </div>\
         <div class="brain-diff-row">\
           <span class="diff-label">选择难度：</span>\
-          <button class="diff-btn" data-i="0">入门 · 4对</button>\
-          <button class="diff-btn active" data-i="1">进阶 · 6对</button>\
-          <button class="diff-btn" data-i="2">挑战 · 12对</button>\
+          <button class="diff-btn" data-i="0">入门 · 6对</button>\
+          <button class="diff-btn active" data-i="1">进阶 · 9对</button>\
+          <button class="diff-btn" data-i="2">挑战 · 18对</button>\
         </div>\
         <div class="matchpair-status">\
           <div>步数：<b id="mp-moves">0</b></div>\
@@ -3322,7 +3322,7 @@ i)=>{
     init(host){
       host.innerHTML = '\
         <div class="brain-intro-text">\
-          <p>在满盘围棋子中，<span class="hl">快速找出并点击指定颜色</span>的棋子。限时内尽可能多地点对，点错会扣分。</p>\
+          <p>在满盘围棋子中，<span class="hl">快速找出并点击指定颜色</span>的棋子。限时内尽可能多地点对，点错不扣已得分，但会记录错误率。</p>\
           <ul>\
             <li>目标颜色每局随机（黑或白），看清楚再下手。</li>\
             <li>点错不扣已得分，但会记录错误率。</li>\
