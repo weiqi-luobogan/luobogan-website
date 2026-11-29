@@ -615,7 +615,7 @@ function hideParentGuide(){
 /* ===== 折叠板块交互（独占展开）===== */
 (function(){
   const HEADER_OFFSET = 72;
-  const HORIZONTAL_SLIDE_IDS = ['hero','showcase','directory','mission','game'];
+  const HORIZONTAL_SLIDE_IDS = ['hero','showcase','directory','mission','game','more'];
   function scrollToEl(el){
     if(!el) return;
     // 桌面端横向翻页 3 段之一，走 goToSlide（横向 scroll）
@@ -885,7 +885,7 @@ function hideParentGuide(){
     }
   });
   // 横向翻页：page-track 元素 scrollLeft / viewport width
-  const SLIDE_IDS = ['hero','showcase','directory','mission','game'];
+  const SLIDE_IDS = ['hero','showcase','directory','mission','game','more'];
   function pageTrack(){ return document.getElementById('pageTrack'); }
   function currentSlideIdx(){
     const pt = pageTrack();
@@ -2240,7 +2240,7 @@ window.__luoboDialog = (function(){
   }, true);
 
   // 4.3 tab 系统 aria-selected + roving tabindex（委托，覆盖 5 套 tab）
-  var TAB_SEL = '.tab-btn, .dr-tab-btn, .mm-tab, .stage-tab';
+  var TAB_SEL = '.tab-btn, .dr-tab-btn, .mm-tab, .stage-tab, .adv-tab';
   function initTabAria(container){
     var tabs = container.querySelectorAll(TAB_SEL);
     for(var i=0;i<tabs.length;i++){

@@ -472,6 +472,13 @@
         var key = tab.getAttribute('data-adv');
         advTabs.forEach(function(x){ x.classList.remove('active'); });
         tab.classList.add('active');
+        // 六期：role=tab 的选中态与 roving tabindex（site.js TAB_SEL 委托之外的双保险）+ 面板 labelledby
+        advTabs.forEach(function(x){
+          var on = (x === tab);
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+          x.setAttribute('tabindex', on ? '0' : '-1');
+        });
+        advPanel.setAttribute('aria-labelledby', 'adv-tab-' + key);
         advPanel.innerHTML = renderAdv(key);
       });
     });

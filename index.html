@@ -574,8 +574,15 @@
     </div>
   </div>
 </section>
-</main>
 
+<!-- ===== 六期 · 桌面 deck 第 6 页「你是谁 · 学习园地」 =====
+     这四段原先位于 main 轨道闭合标签之后：桌面 ≥901px 时 .page-track 是 position:fixed 的横向
+     snap 轨道、html/body overflow:hidden，它们被首屏整屏遮挡且全站无任何入口，等于桌面
+     永久不可见（移动端 page-track 退化为 display:block 时正常）。现整体移入轨道成为第 6 页，
+     页内可垂直滚动；移动端 DOM 相对顺序不变（中间各段在移动端为 display:none 的 collapsible）。
+     新增 slide 必须同步四处：site.js SLIDE_IDS / HORIZONTAL_SLIDE_IDS、本文件 slide-dots、
+     site-core.css 的 .page-track > section 选择器组。 ===== -->
+<section id="more" class="bg-paper">
 <!-- ===== 社会证明数字条 ===== -->
 <section id="social-proof" class="bg-paper-2 py-8 border-y border-line">
   <div class="max-w-5xl mx-auto px-6 fade-in">
@@ -603,6 +610,7 @@
 <!-- ===== 第一期 #7:围棋格言无缝跑马灯(纯 CSS animation + 内容复制;hover 暂停;reduced-motion 降级)
      放在 social-proof 之后,继承其可见性(移动常驻/桌面随社会证明区);两份 content 保证 translateX(-50%) 无缝循环 ===== -->
 <section id="maxims-marquee" class="marquee-band" aria-label="围棋格言">
+  <div class="marquee-clip">
   <div class="marquee-track">
     <div class="marquee-content">
       <span>棋虽小道 · 品德最尊</span>
@@ -632,6 +640,7 @@
       <span>教棋即教人 · 育人先育心</span>
       <span>一局终了 · 再来一盘</span>
     </div>
+  </div>
   </div>
 </section>
 
@@ -666,6 +675,38 @@
   </div>
   
 </section>
+
+<!-- ===== 学习园地 引流入口 ===== -->
+<section id="xxyd-entry" class="bg-paper py-16 border-b border-line">
+  <div class="max-w-5xl mx-auto px-6 fade-in">
+    <div style="background:linear-gradient(135deg,rgba(168,54,42,.08),rgba(168,54,42,.02));border:1px solid var(--seal);border-radius:16px;padding:36px 28px;position:relative;overflow:hidden">
+      <div style="position:absolute;top:16px;right:24px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--seal);background:#fff;padding:4px 12px;border-radius:20px;border:1px solid var(--seal)">NEW · 每周更新</div>
+      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;color:var(--seal);margin-bottom:10px">LEARNING GARDEN</div>
+      <h2 style="font-size:28px;font-weight:900;margin:0 0 14px;line-height:1.35;color:var(--ink)">学习园地 · 每周一课</h2>
+      <p style="color:var(--gray);font-size:15px;line-height:1.85;margin:0 0 20px;max-width:640px">
+        面向围棋教育从业者的自媒体招生系统课。<br>
+        <strong style="color:var(--seal)">不是纯 PPT，是可以边学边动手的互动学习页</strong>——三类账号自测、三秒定位自检、个人 IP 定位卡 V0.1 现场生成，一键保存分享。
+      </p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:22px;font-size:13px;color:var(--gray-soft)">
+        <span>📖 10 节系统课</span>
+        <span>🎯 3 处深度互动</span>
+        <span>🎁 免费点评作业</span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="/xxyd/lesson-01.html" style="display:inline-block;background:var(--seal);color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">进入第 1 课 · 账号定位 →</a>
+        <a href="/xxyd/" style="display:inline-block;background:transparent;color:var(--seal);border:1px solid var(--seal);padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">查看全部课程</a>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+</main>
+
+
+
+
+
+
 
 <!-- ===== About ===== -->
 <section id="about" class="bg-paper-2 py-24 border-y border-line collapsible">
@@ -1224,7 +1265,7 @@
       <span class="practice-entry-arrow">→</span>
     </button>
 
-    <button class="parent-entry-card" onclick="window.location.href='siheti-interactive-v1.html'" style="cursor:pointer">
+    <a class="parent-entry-card" href="/siheti-interactive-v1.html">
       <div class="parent-entry-badge">围棋技术研究 · TECHNICAL RESEARCH</div>
       <div class="parent-entry-title">围棋死活题深度学习 · 三维分析框架</div>
       <div class="parent-entry-sub">
@@ -1237,9 +1278,9 @@
         <span class="parent-entry-tag">常形记忆墙</span>
       </div>
       <span class="parent-entry-arrow">→</span>
-    </button>
+    </a>
 
-    <button class="parent-entry-card" onclick="window.location.href='xingshi-panduan.html'" style="cursor:pointer">
+    <a class="parent-entry-card" href="/xingshi-panduan.html">
       <div class="parent-entry-badge">技术专题 · INTERACTIVE COURSE</div>
       <div class="parent-entry-title">形势判断 · 段位棋手的必修课</div>
       <div class="parent-entry-sub">
@@ -1252,9 +1293,9 @@
         <span class="parent-entry-tag">互动练习</span>
       </div>
       <span class="parent-entry-arrow">→</span>
-    </button>
+    </a>
 
-    <button class="parent-entry-card" onclick="window.location.href='weiqi-qimeng-guide.html'" style="cursor:pointer">
+    <a class="parent-entry-card" href="/weiqi-qimeng-guide.html">
       <div class="parent-entry-badge">启蒙指南 · BEGINNER'S GUIDE</div>
       <div class="parent-entry-title">围棋启蒙指南 · 从零开始的学棋第一步</div>
       <div class="parent-entry-sub">
@@ -1267,7 +1308,7 @@
         <span class="parent-entry-tag">常见问题</span>
       </div>
       <span class="parent-entry-arrow">→</span>
-    </button>
+    </a>
 
     <button class="parent-entry-card" onclick="showParentGuide()">
       <div class="parent-entry-badge">给家长的建议 · PARENT GUIDE</div>
@@ -1528,12 +1569,12 @@
         <div class="practice-module-title">模块 E · 高阶练棋思考</div>
         <div class="practice-module-desc">观察 · 目标 · 布局 · 中盘 —— 让思考路径成为下意识。这四页思维导图是《练棋指南》最重要的骨架，基础篇啃完，一口气练下去。</div>
         <div class="adv-tabs" role="tablist">
-          <button class="adv-tab active" data-adv="observe" type="button">1. 观察</button>
-          <button class="adv-tab" data-adv="goal" type="button">2. 确立目标</button>
-          <button class="adv-tab" data-adv="layout" type="button">3. 布局思考</button>
-          <button class="adv-tab" data-adv="midgame" type="button">4. 中盘思考</button>
+          <button class="adv-tab active" data-adv="observe" type="button" role="tab" id="adv-tab-observe" aria-selected="true" aria-controls="adv-panel" tabindex="0">1. 观察</button>
+          <button class="adv-tab" data-adv="goal" type="button" role="tab" id="adv-tab-goal" aria-selected="false" aria-controls="adv-panel" tabindex="-1">2. 确立目标</button>
+          <button class="adv-tab" data-adv="layout" type="button" role="tab" id="adv-tab-layout" aria-selected="false" aria-controls="adv-panel" tabindex="-1">3. 布局思考</button>
+          <button class="adv-tab" data-adv="midgame" type="button" role="tab" id="adv-tab-midgame" aria-selected="false" aria-controls="adv-panel" tabindex="-1">4. 中盘思考</button>
         </div>
-        <div class="adv-panel-wrap" id="adv-panel"></div>
+        <div class="adv-panel-wrap" id="adv-panel" role="tabpanel" aria-labelledby="adv-tab-observe" tabindex="0"></div>
       </div>
 
       <!-- 模块 F：学情反馈单（教师工具） -->
@@ -1863,12 +1904,12 @@
         <div class="tool-intro">六边形雷达 + 八项软性素养 + 老师观察，一键生成家长友好的季度报告。</div>
         <div class="tool-cta">点击查看 →</div>
       </div>
-      <div class="tool-card" onclick="window.location.href='/fupan-guide.html'">
+      <a class="tool-card" href="/fupan-guide.html">
         <div class="tool-num">A3</div>
         <div class="tool-title">围棋复盘指南</div>
         <div class="tool-intro">三阶段五步法结构化复盘体系，AI辅助训练，附18项问题速查表PDF下载。</div>
         <div class="tool-cta">进入专题 →</div>
-      </div>
+      </a>
       <div class="tool-card tool-card-extra" onclick="openTool('tool-a3')">
         <div class="tool-num">A4</div>
         <div class="tool-title">段位换算表</div>
@@ -1905,12 +1946,12 @@
         <div class="tool-intro">10 段完整招生话术 · 从陌拜到老带新 · 三条硬红线的招生原则。</div>
         <div class="tool-cta">点击查看 →</div>
       </div>
-      <div class="tool-card tool-card-extra" onclick="window.location.href='agreements.html'">
+      <a class="tool-card tool-card-extra" href="/agreements.html">
         <div class="tool-num">B4</div>
         <div class="tool-title">📋 协议模板 v1</div>
         <div class="tool-intro">家长 / 教师 / 加盟合作三方 6 份协议 + 3 份配套（占位符总表 · 签前检查 · 电子签约选型）——校长合规起步包。</div>
         <div class="tool-cta">进入下载页 →</div>
-      </div>
+      </a>
       </div>
       <div class="tools-show-more-wrap"><button class="tools-show-more-btn" onclick="toggleToolsExtra(this)">查看全部工具 ↓</button></div>
     </div>
@@ -1937,12 +1978,12 @@
         <div class="tool-cta">点击查看 →</div>
       </div>
       <!-- LUOBO-C4-SGFVIEWER v1.0 CARD -->
-      <div class="tool-card tool-card-extra" onclick="window.open('./sgf-viewer.html', '_blank', 'noopener')">
+      <a class="tool-card tool-card-extra" href="/sgf-viewer.html" target="_blank" rel="noopener">
         <div class="tool-num">C4</div>
         <div class="tool-title">🎯 SGF 打谱器</div>
         <div class="tool-intro">手机 / 平板打开老师发的 .sgf 对局文件 · 前进后退、点棋盘落变化、导出保存 · 纯前端离线可用，不上传数据。</div>
         <div class="tool-cta">在新标签页打开 →</div>
-      </div>
+      </a>
       </div>
       <div class="tools-show-more-wrap"><button class="tools-show-more-btn" onclick="toggleToolsExtra(this)">查看全部工具 ↓</button></div>
     </div>
@@ -2062,7 +2103,7 @@
 <p><strong>学情反馈单</strong>是把孩子的六边形能力雷达、八项软性素养、老师观察和下阶段计划做成一张可导出、可发家长的图表。</p>
 <p>本工具已作为教师模块常驻在<strong>教学理念</strong>板块的<strong>模块 F</strong>。点击下方按钮打开教学理念，然后拉到"学情反馈单"章节即可使用。</p>
 <div style="text-align:center; margin-top:20px;">
-  <button onclick="if(typeof window.openSection==='function'){window.openSection('teaching');setTimeout(function(){var el=document.getElementById('feedback-module');if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}},400);}" style="background:#8b3a3a;color:#fff;border:none;padding:10px 28px;cursor:pointer;font-family:inherit;font-size:14px;">前往学情反馈单 →</button>
+  <a href="#teaching" onclick="event.preventDefault();if(typeof window.openSection==='function'){window.openSection('teaching');setTimeout(function(){var el=document.getElementById('feedback-module');if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}},400);}" style="background:#8b3a3a;color:#fff;border:none;padding:10px 28px;cursor:pointer;font-family:inherit;font-size:14px;text-decoration:none;display:inline-block;text-align:center">前往学情反馈单 →</a>
 </div>
 <h4>它能帮你做什么</h4>
 <ul>
@@ -3321,12 +3362,12 @@ AI 是训练工具，不是老师替身<br>
         <p class="edulab-card-intro">专注力·记忆·视觉搜索·反应力……多类型脑力小游戏，支持学生建档、通关记录保存与导出，记录孩子的注意力与记忆训练趋势。</p>
         <div class="edulab-card-more">进入 →</div>
       </button>
-      <button class="edulab-card" data-card-id="buju-teaching" onclick="window.location.href='buju-jiaoxue.html'" style="cursor:pointer">
+      <a class="edulab-card" data-card-id="buju-teaching" href="/buju-jiaoxue.html">
         <div class="edulab-card-icon">📐</div>
         <h3 class="edulab-card-title">布局教学法</h3>
         <p class="edulab-card-intro">从零到段位的全链条布局教学框架——四阶段成长路径、占角三法、急所判断、教师工具箱，114 页教研 PPT 精炼而成。</p>
         <div class="edulab-card-more">进入 →</div>
-      </button>
+      </a>
       </div>
     </div>
 
@@ -3343,29 +3384,7 @@ AI 是训练工具，不是老师替身<br>
 
   
 
-<!-- ===== 学习园地 引流入口 ===== -->
-<section id="xxyd-entry" class="bg-paper py-16 border-b border-line">
-  <div class="max-w-5xl mx-auto px-6 fade-in">
-    <div style="background:linear-gradient(135deg,rgba(168,54,42,.08),rgba(168,54,42,.02));border:1px solid var(--seal);border-radius:16px;padding:36px 28px;position:relative;overflow:hidden">
-      <div style="position:absolute;top:16px;right:24px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--seal);background:#fff;padding:4px 12px;border-radius:20px;border:1px solid var(--seal)">NEW · 每周更新</div>
-      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.3em;color:var(--seal);margin-bottom:10px">LEARNING GARDEN</div>
-      <h2 style="font-size:28px;font-weight:900;margin:0 0 14px;line-height:1.35;color:var(--ink)">学习园地 · 每周一课</h2>
-      <p style="color:var(--gray);font-size:15px;line-height:1.85;margin:0 0 20px;max-width:640px">
-        面向围棋教育从业者的自媒体招生系统课。<br>
-        <strong style="color:var(--seal)">不是纯 PPT，是可以边学边动手的互动学习页</strong>——三类账号自测、三秒定位自检、个人 IP 定位卡 V0.1 现场生成，一键保存分享。
-      </p>
-      <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:22px;font-size:13px;color:var(--gray-soft)">
-        <span>📖 10 节系统课</span>
-        <span>🎯 3 处深度互动</span>
-        <span>🎁 免费点评作业</span>
-      </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a href="/xxyd/lesson-01.html" style="display:inline-block;background:var(--seal);color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">进入第 1 课 · 账号定位 →</a>
-        <a href="/xxyd/" style="display:inline-block;background:transparent;color:var(--seal);border:1px solid var(--seal);padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px">查看全部课程</a>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ===== Ability Test ===== -->
 <section id="ability-test" class="bg-paper-2 py-24 border-y border-line collapsible">
@@ -3500,7 +3519,7 @@ AI 是训练工具，不是老师替身<br>
           </div>
           <!-- 右：CTA -->
           <div style="flex:0 0 auto">
-            <button type="button" onclick="if(typeof window.openSection==='function'){window.openSection('concentration-test');}" style="background:#8b3a3a;color:#fff;border:none;padding:14px 32px;cursor:pointer;font-family:inherit;font-size:1rem;letter-spacing:.1em;border-radius:4px;min-height:48px;white-space:nowrap;font-weight:600;box-shadow:0 2px 6px rgba(139,58,58,.2)">开始测试 →</button>
+            <a href="#concentration-test" onclick="event.preventDefault();if(typeof window.openSection==='function'){window.openSection('concentration-test');}" style="background:#8b3a3a;color:#fff;border:none;padding:14px 32px;cursor:pointer;font-family:inherit;font-size:1rem;letter-spacing:.1em;border-radius:4px;min-height:48px;white-space:nowrap;font-weight:600;box-shadow:0 2px 6px rgba(139,58,58,.2);text-decoration:none;display:inline-block;text-align:center">开始测试 →</a>
           </div>
         </div>
         <!-- 数据可视化条 -->
@@ -3951,6 +3970,7 @@ AI 是训练工具，不是老师替身<br>
   <div class="slide-dot" data-idx="2" title="内容目录"></div>
   <div class="slide-dot" data-idx="3" title="使命"></div>
   <div class="slide-dot" data-idx="4" title="一局棋"></div>
+  <div class="slide-dot" data-idx="5" title="你是谁 · 学习园地"></div>
 </div>
 
 
@@ -4038,17 +4058,17 @@ AI 是训练工具，不是老师替身<br>
     <h3>📮 每日棋事簿</h3>
     <div class="dr-header-meta">已累计打卡 · <strong id="dr-header-count">0</strong>天</div>
     <button class="dr-close" onclick="window.__closeDailyRitual()" aria-label="关闭">×</button>
-    <div class="dr-tabs" id="daily-ritual-tabs">
-      <button class="dr-tab-btn active" data-tab="luobo">🥕 萝卜精</button>
-      <button class="dr-tab-btn" data-tab="luck">🎋 今日棋运</button>
-      <button class="dr-tab-btn" data-tab="teacher">📝 文案卡</button>
+    <div class="dr-tabs" id="daily-ritual-tabs" role="tablist" aria-label="每日棋事簿页签">
+      <button class="dr-tab-btn active" data-tab="luobo" role="tab" id="dr-tabbtn-luobo" aria-selected="true" aria-controls="dr-tab-luobo" tabindex="0">🥕 萝卜精</button>
+      <button class="dr-tab-btn" data-tab="luck" role="tab" id="dr-tabbtn-luck" aria-selected="false" aria-controls="dr-tab-luck" tabindex="-1">🎋 今日棋运</button>
+      <button class="dr-tab-btn" data-tab="teacher" role="tab" id="dr-tabbtn-teacher" aria-selected="false" aria-controls="dr-tab-teacher" tabindex="-1">📝 文案卡</button>
     </div>
   </div>
 
   <div class="dr-body">
 
     <!-- Tab 1 · 萝卜精语录（v3.11 fix6 · 双态盲盒） -->
-    <div id="dr-tab-luobo" class="dr-panel active">
+    <div id="dr-tab-luobo" class="dr-panel active" role="tabpanel" aria-labelledby="dr-tabbtn-luobo" tabindex="0">
 
       <!-- 视图 A · 抽奖态 -->
       <div class="dr-view active" id="dr-luobo-cover">
@@ -4086,7 +4106,7 @@ AI 是训练工具，不是老师替身<br>
     </div>
 
     <!-- Tab 2 · 今日棋运（v3.11 fix6 · 摇签盲盒） -->
-    <div id="dr-tab-luck" class="dr-panel">
+    <div id="dr-tab-luck" class="dr-panel" role="tabpanel" aria-labelledby="dr-tabbtn-luck" tabindex="0">
 
       <!-- 视图 A · 摇签态 -->
       <div class="dr-view active" id="dr-luck-cover">
@@ -4124,7 +4144,7 @@ AI 是训练工具，不是老师替身<br>
     </div>
 
     <!-- Tab 3 · 教师文案卡 -->
-    <div id="dr-tab-teacher" class="dr-panel">
+    <div id="dr-tab-teacher" class="dr-panel" role="tabpanel" aria-labelledby="dr-tabbtn-teacher" tabindex="0">
       <div class="teacher-card" id="teacher-card">
         <div class="teacher-theme-tag" id="teacher-theme-tag">教学理念</div>
         <h4 class="teacher-title" id="teacher-title">…</h4>
