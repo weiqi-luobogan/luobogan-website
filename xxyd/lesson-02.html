@@ -472,6 +472,30 @@
   .mb-l{margin-bottom:20px}
   .txt-center{text-align:center}
 </style>
+<style>header.site-header .header-inner{padding-block:8px}
+.readbar,.read-heading{display:flex;align-items:center;gap:12px}
+.readbar{margin:auto;max-width:1080px;padding:0 20px;background:#f4efe4;color:#5b5148;font:500 14px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;border-top:1px solid #e6dfd3}
+.readbar button,#chapters button{background:none;border:0;color:#92341f;font:inherit;cursor:pointer;min-height:44px;min-width:44px;padding:0;font-weight:bold;white-space:nowrap}
+#chapter-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#chapter-no{font:500 13px/1 Georgia,serif;color:#6c6457}
+#chapters{border:0;border-radius:18px;background:#fffdf8;color:#362d26;margin:auto auto;max-width:540px;width:92%;padding:0;max-height:76vh;max-height:76dvh;overscroll-behavior:contain}
+#chapters::backdrop{background:#1f1c18a8}
+.read-heading{position:sticky;top:0;background:#fffdf8;justify-content:space-between;border-bottom:1px solid #ede1cc;padding:8px 14px 8px 22px;font-size:19px}
+#chapters #close-chapters{font:26px sans-serif}
+#chapters ol{padding:0 16px 18px;margin:0;list-style:none}
+#chapters li{margin:0;border-bottom:1px solid #eee6dc}
+#chapters li button{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:9px 8px;text-align:left;color:#343028;white-space:normal;font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+#chapters li button[aria-current]{color:#8a321e;background:#f8ecdf;font-weight:600}
+#chapters li span{font:italic 17px Georgia;color:#99593e}
+body:has(#chapters[open]){overflow:hidden}
+main .section-title,main section[id],#contact{scroll-margin-top:118px}
+.table-tip{display:none}
+@media(max-width:640px){
+.readbar{padding-inline:14px;gap:10px}
+.table-tip{display:block;font-size:14px;color:#775343;margin:10px 0}
+.compare-scroll .compare-table{overflow:visible;border-collapse:separate;border-spacing:0}
+.compare-table tr>:first-child{position:sticky;left:0;box-shadow:3px 0 6px #432a1012;background:#f9f3e8;color:#704230;z-index:1}
+}</style>
 </head>
 <body>
 <div id="progress-bar"></div>
@@ -489,7 +513,16 @@
       <a href="#contact" class="cta">加微信</a>
     </nav>
   </div>
-</header>
+<nav class="readbar" aria-label="本课导航">
+    <button class="chapter-trigger" type="button" aria-haspopup="dialog" aria-controls="chapters"><span aria-hidden="true">☰</span> 目录</button>
+    <span id="chapter-name">课程概览</span>
+    <button class="resume" type="button" hidden>接着读</button>
+    <span id="chapter-no"></span>
+  </nav></header>
+  <dialog id="chapters" aria-labelledby="chapters-title">
+    <div class="read-heading"><strong id="chapters-title">本课目录</strong><button type="button" id="close-chapters" aria-label="关闭目录">×</button></div>
+    <ol></ol>
+  </dialog>
 
 <main>
   <!-- Hero -->
@@ -1540,5 +1573,6 @@ const STYLE_DATA = {
   });
 })();
 </script>
+<script src="/assets/js/lesson-nav.js?v=2"></script>
 </body>
 </html>

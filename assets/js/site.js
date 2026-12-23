@@ -521,15 +521,35 @@ window.__luoboInitCulture = function() {
   var caption = document.getElementById('showcase-caption');
   var captions = ['2026 下半年 · 分享课表', '最新产物一览', '家校共育四书'];
   if (!slides.length) return;
-  var cur = 0;
+let cur=0,timer=0;
+  const play=document.getElementById('rotateShow');
   function show(i){
-    slides.forEach(function(s, k){ s.classList.toggle('active', k === i); });
-    dots.forEach(function(d, k){ d.classList.toggle('active', k === i); });
-    if (caption) caption.textContent = captions[i];
-    cur = i;
+    cur=i;
+    slides.forEach((slide,k)=>{
+      slide.classList.toggle('active',k===i);
+      slide.inert=k!==i;
+    });
+    dots.forEach((el,k)=>{
+      el.classList.toggle('active',k===i);
+      el.setAttribute('aria-pressed',String(k===i));
+    });
+    if(caption)caption.textContent=captions[i];
   }
-  dots.forEach(function(d, k){ d.addEventListener('click', function(){ show(k); }); });
-  setInterval(function(){ show((cur + 1) % slides.length); }, 5000);
+  function rotate(on){
+    clearInterval(timer);
+    timer=on?setInterval(()=>{if(!document.hidden&&!document.querySelector('.collapsible.open'))show((cur+1)%slides.length)},5000):0;
+    if(play){
+      play.textContent=on?'暂停':'播放';
+      play.setAttribute('aria-label',on?'暂停轮播':'播放轮播');
+    }
+  }
+  dots.forEach((el,k)=>{
+    el.textContent=['课表','新作','四书'][k];
+    el.addEventListener('click',()=>{rotate(false);show(k)});
+  });
+  if(play)play.addEventListener('click',()=>rotate(!timer));
+  show(0);
+  rotate(!matchMedia('(max-width:900px), (prefers-reduced-motion:reduce)').matches);
 })();
 
 // ===== Teaching 教学理念 =====
@@ -546,7 +566,7 @@ window.__luoboInitCulture = function() {
     if(loaded){ return; }
     var container = document.getElementById('practice-guide') || document.getElementById('teaching');
     window.__luoboSkeleton.show(container);
-    window.__luoboLoadScript('/assets/js/practice-guide-lazy.js').then(function(){
+    window.__luoboLoadScript('/assets/js/practice-guide-lazy.js?v=mobile-2').then(function(){
       loaded = true;
       window.__luoboSkeleton.hide(container);
       window.showPracticeGuide();
@@ -645,7 +665,32 @@ function hideParentGuide(){
       if(vt[k] && typeof vt[k].catch === 'function') vt[k].catch(function(){});
     });
   }
-  function openSection(id){
+const initialTitle=document.title;
+  function panelFromHash(){
+    const key=location.hash==='#parents'?'parent-roadmap':location.hash.slice(1);
+    return document.getElementById(key)?.classList.contains('collapsible') ? key : '';
+  }
+  function recordPanel(id){
+    const prev=history.state||{};
+    if(location.hash==='#'+id && prev.lbPanel===id) return;
+    const fromPanel=Boolean(panelFromHash()||prev.lbPanel);
+    const entry={lbPanel:id,lbPushed:fromPanel?!!prev.lbPushed:true};
+    if(fromPanel) history.replaceState(entry,'','#'+id);
+    else history.pushState(entry,'','#'+id);
+  }
+  window.addEventListener('popstate',function(){
+    const id=panelFromHash();
+    if(id){
+      openSection(id,true);
+    }else if(!location.hash.startsWith('#culture/master/')){
+      closeAllPanels(true);
+    }
+  });
+  function openSection(id, restoring){
+    if(id==='parents') id='parent-roadmap';
+    const requested=document.getElementById(id);
+    if(!requested)return;
+    if(requested.classList.contains('collapsible') && !restoring) recordPanel(id);
     var doOpen = function() {
       // 独占模式：保存其他面板的滚动位置并关闭
       document.querySelectorAll('.collapsible.open').forEach(el => {
@@ -682,8 +727,15 @@ function hideParentGuide(){
       doOpen();
     }
   }
-  function closeAllPanels(){
+  function closeAllPanels(restoring){
+    if(!restoring && history.state?.lbPanel && history.state?.lbPushed){
+      history.back();
+      return;
+    }
+    if(!restoring && panelFromHash()) history.replaceState(null,'',location.pathname+location.search);
     var doClose = function() {
+      document.querySelectorAll('#mobileTabbar a').forEach(el=>el.classList.toggle('active',el.dataset.tab==='home'));
+      document.title=initialTitle;
       document.querySelectorAll('.collapsible.open').forEach(el => {
         _scrollPositions[el.id] = el.scrollTop;
         el.classList.remove('open');
@@ -955,17 +1007,17 @@ function hideParentGuide(){
   (function autoExpandFromHash() {
     const h = window.location.hash;
     if (!h || h.length < 2) return;
-    const id = h.substring(1);
+    const id = h === '#parents' ? 'parent-roadmap' : h.substring(1);
     const tgt = document.getElementById(id);
     if (tgt && tgt.classList.contains('collapsible')) {
-      setTimeout(function() { openSection(id); }, 150);
+      setTimeout(function() { if(panelFromHash()===id)openSection(id); }, 150);
     }
   })();
 })();
 ;
 (function(){
   try{
-    if(sessionStorage.getItem('luobo_ink_shown')==='1'){
+    if(location.hash || matchMedia('(max-width:900px), (prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('luobo_ink_shown')==='1'){
       var m0=document.getElementById('ink-landing-mask');
       if(m0){m0.parentNode.removeChild(m0);}
       var s0=document.getElementById('ink-landing-style');
@@ -1621,7 +1673,7 @@ function hideParentGuide(){
     'showcase':  {t:'家校共育四书 · 萝卜干围棋教育', d:'家校共育四书：围棋教师成长手册、围棋校长经营手册、家长成长手册、家庭围棋教育手册。'},
     'mission':   {t:'我们做什么 · 萝卜干围棋教育', d:'教师训练营、家长成长、家庭教育、围棋教研。'},
     'culture':   {t:'围棋文化 · 萝卜干围棋教育', d:'围棋历史、大师传记、经典古谱、围棋故事——走进五千年围棋文化。'},
-    'tools':     {t:'教学工具下载 · 萝卜干围棋教育', d:'围棋教师、校长、家长、家庭教育——四个角色的实用工具与深度专题。'},
+    'tools':     {t:'教学工具箱 · 萝卜干围棋教育', d:'围棋教师、校长、家长、家庭教育——四个角色的实用工具与深度专题。'},
     'brain':     {t:'思维训练室 · 萝卜干围棋教育', d:'围棋思维力训练：7 种脑力训练小工具，家长和孩子一起玩。'},
     'parents':   {t:'家长成长 · 萝卜干围棋教育', d:'孩子学围棋的家长该怎么陪伴——分级家长成长指南。'},
     'teacher':   {t:'教师成长 · 萝卜干围棋教育', d:'围棋教师从入行到独立成师的完整路径。'},
@@ -1647,7 +1699,7 @@ function hideParentGuide(){
   function setHash(h, silent){
     if(location.hash === h) return;
     if(silent) window.__luoboHashSilent = true;
-    try { history.replaceState(null, '', h); } catch(e){ location.hash = h; }
+    try { history.replaceState(history.state, '', h); } catch(e){ location.hash = h; }
   }
 
   // wrap openSection：打开面板时反向写 hash + 动态 title
@@ -1803,14 +1855,15 @@ function hideParentGuide(){
       }, 120);
       return;
     }
-    var id = h.slice(1);
+    var id = h==='#parents'?'parent-roadmap':h.slice(1);
+    if(document.getElementById(id)?.classList.contains('open'))return;
     // 特殊入口
     if(id === 'daily' && window.__luoboOpenDailyRitual){ window.__luoboOpenDailyRitual(); return; }
     if(id === 'master' && window.__luoboOpenMasterMap){ window.__luoboOpenMasterMap(); return; }
     if(id === 'quiz' && window.__luoboOpenQuiz){ window.__luoboOpenQuiz(); return; }
     if(id === 'pocket' && window.__luoboOpenPocketBoard){ window.__luoboOpenPocketBoard(); return; }
     // 普通 collapsible section
-    if(SECTION_META[id] && typeof window.openSection === 'function'){
+    if((SECTION_META[id] || document.getElementById(id)?.classList.contains('collapsible')) && typeof window.openSection === 'function'){
       window.openSection(id);
     }
   }
@@ -2141,16 +2194,18 @@ window.__luoboDialog = (function(){
         if(sn){ sn.classList.remove('mobile-open'); document.body.classList.remove('side-open'); }
         return;
       }
-      if(activePanel){ ev.preventDefault(); if(window.closeAllPanels) window.closeAllPanels(); }
+      if(activePanel){ev.preventDefault();ev.stopPropagation();window.smartClose();}
       return;
     }
     // 4.1 focus trap
     if(ev.key !== 'Tab' || !activePanel) return;
     var list = visibleFocusables(activePanel);
+    const close = document.getElementById('panelCloseBtn');
+    if(close)list.unshift(close);
     if(!list.length){ ev.preventDefault(); return; }
     var first = list[0], last = list[list.length-1];
     var ae = document.activeElement;
-    if(!activePanel.contains(ae)){ ev.preventDefault(); first.focus(); return; }
+    if(ae!==close&&!activePanel.contains(ae)){ ev.preventDefault(); first.focus(); return; }
     if(ev.shiftKey && ae === first){ ev.preventDefault(); last.focus(); }
     else if(!ev.shiftKey && ae === last){ ev.preventDefault(); first.focus(); }
   }
@@ -2162,7 +2217,7 @@ window.__luoboDialog = (function(){
       var el = kids[i];
       if(el.nodeType !== 1) continue;
       if(el === activePanel) continue;
-      if(el.id === 'luobo-toast-el') continue;
+      if(['luobo-toast-el','panelCloseBtn','backToTopBtn'].includes(el.id)) continue;
       if(el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
       if(on){ el.setAttribute('inert',''); } else { el.removeAttribute('inert'); }
     }
@@ -2181,7 +2236,7 @@ window.__luoboDialog = (function(){
     setTimeout(function(){
       if(!activePanel) return;
       var list = visibleFocusables(activePanel);
-      if(list.length){ list[0].focus(); }
+      if(list.length){ list[0].focus({preventScroll:true}); }
       else { activePanel.setAttribute('tabindex', '-1'); activePanel.focus(); }  // 纯文本面板：聚焦容器本身
     }, 80);
   }
@@ -2194,7 +2249,7 @@ window.__luoboDialog = (function(){
     document.removeEventListener('keydown', onKeydown, true);
     setInert(false);
     if(lastFocused && document.body.contains(lastFocused)){
-      try{ lastFocused.focus(); }catch(e){}
+      try{ lastFocused.focus({preventScroll:true}); }catch(e){}
     }
     lastFocused = null;
   }
@@ -2206,6 +2261,8 @@ window.__luoboDialog = (function(){
     syncNavAria();
   }
 
+  const panelWatcher=new MutationObserver(sync);
+  document.querySelectorAll('.collapsible').forEach(el=>panelWatcher.observe(el,{attributes:true,attributeFilter:['class']}));
   // 包装 openSection / closeAllPanels，开合后同步焦点与 inert
   var _open = window.openSection, _close = window.closeAllPanels;
   if(typeof _open === 'function' && !_open.__a11yWrapped){

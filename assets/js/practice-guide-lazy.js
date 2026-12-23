@@ -99,20 +99,16 @@
         ],
         hint: '对杀有眼一方，眼位越大、气越多；这是"有眼杀无眼"的量化依据。'
       },
-      img: {
-        src: 'assets/ppt/duisha_flow.png',
-        alt: '围棋对杀思维导图（4 大分支）',
-        cap: '对杀思维导图 · 4 大分支路径（点击放大）'
-      }
+      review: ['先找双方的外气、公气和眼位。','分别试着紧气和延气，算到一方能提子或形成双活为止。']
     },
     sihuo: {
-      img: {
-        src: 'assets/ppt/sihuo_flow.png',
-        alt: '围棋死活思维导图',
-        cap: '死活思维导图 · 做活与破眼路径（点击放大）'
-      }
+      review: ['先找眼位和出路，想想哪一点双方都想下。','做活时检查两只眼是否都是真眼；破眼时别漏掉对手向外联络的机会。']
     }
   };
+
+  function reviewCard(title, steps) {
+    return '<details class="walk"><summary>'+title+'</summary><ol>'+steps.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol></details>';
+  }
 
   var qtGrid = document.getElementById('quiztype-grid');
   var qtDetail = document.getElementById('quiztype-detail');
@@ -124,7 +120,10 @@
            + '</div>';
     }).join('');
     qtGrid.querySelectorAll('.quiztype-card').forEach(function(card){
+      card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-controls','quiztype-detail');card.setAttribute('aria-pressed','false');
+      card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}});
       card.addEventListener('click', function(){
+        qtGrid.querySelectorAll('.quiztype-card').forEach(c=>c.setAttribute('aria-pressed',c===card));
         var id = card.getAttribute('data-id');
         var q = QUIZ_TYPES.find(function(x){ return x.id === id; });
         qtGrid.querySelectorAll('.quiztype-card').forEach(function(c){ c.classList.remove('active'); });
@@ -146,12 +145,7 @@
                    + (kb.dayan.hint ? '<div class="kcard-hint">'+kb.dayan.hint+'</div>' : '')
                    + '</div>';
           }
-          if (kb.img) {
-            kbHtml += '<figure class="ppt-figure" data-lightbox="'+kb.img.src+'">'
-                   + '<img src="'+kb.img.src+'" alt="'+kb.img.alt+'" loading="lazy" />'
-                   + '<figcaption class="ppt-cap">'+kb.img.cap+'</figcaption>'
-                   + '</figure>';
-          }
+          if (kb.review) kbHtml += reviewCard(q.name+' · 摆棋复核',kb.review);
         }
         qtDetail.innerHTML = '<h5>'+q.name+' · 做题次序（6 步）</h5><ol>'
           + q.steps.map(function(s){ return '<li>'+s+'</li>'; }).join('') + '</ol>'
@@ -336,8 +330,6 @@
     observe: {
       name: '观察',
       lead: '拿到一手棋，先不算、先看。观察是整个思考的起点，也是最容易被跳过的一步。一手好棋往往不是算出来的，是看出来的。',
-      img: 'assets/ppt/advanced_observe.png',
-      imgCap: '观察实战示例（点击放大）',
       points: [
         '看接触处：双方短兵相接的位置，往往就是急所所在',
         '看子力分布：判断双方棋块的根据、出头、棋形、联络',
@@ -351,8 +343,6 @@
     goal: {
       name: '确立目标',
       lead: '观察完之后要做的第二件事，是想清楚这一手要做什么。看似简单，很多人就是在这一步上日复一日地失去方向。',
-      img: 'assets/ppt/advanced_goal.png',
-      imgCap: '计算力提升 · 五步流程（点击放大）',
       steps: [
         { no: 1, tag: '判断', title: '避免战斗', desc: '联络、生根、整形等手段，避免不必要、或明显不利局面下的战斗' },
         { no: 2, tag: '归类', title: '确立战斗类型', desc: '确立战斗类型，检索该类型下所需的条件与常用方法，对局面进行分析' },
@@ -365,8 +355,6 @@
     layout: {
       name: '布局思考',
       lead: '布局阶段的思路，可以拆成三条线：角部怎么走、要点怎么找、策略怎么定。',
-      img: 'assets/ppt/advanced_layout.png',
-      imgCap: '围棋布局思维导图（点击放大）',
       branches: [
         { name: '角部手段', items: [
           '抢占空角 → 建立根据（获得实地 / 获得发展）',
@@ -392,8 +380,6 @@
     midgame: {
       name: '中盘思考',
       lead: '中盘是一盘棋最热闹也最容易翻车的阶段。思考的骨架就是“1-2-3-4-5”：一个观察、两个问题、三个棋形、四大急所、五大判断。',
-      img: 'assets/ppt/advanced_midgame.png',
-      imgCap: '中盘提升思维导图（点击放大）',
       mid: [
         { tag: '一', title: '一个观察', desc: '先看接触处、看块数；凡义当争一招净、争取一个先手' },
         { tag: '二', title: '两个问题：断点 + 气紧', desc: '断点（棋从断处生：防被断/自己断点）+ 气紧（有气才能活：防紧气/避免撞气）——围棋的基础就是分断、包围、紧气' },
@@ -451,12 +437,14 @@
       }).join('') + '</div>';
     }
 
-    if (t.img) {
-      body += '<figure class="ppt-figure" data-lightbox="'+t.img+'">'
-           + '<img src="'+t.img+'" alt="'+t.name+' 思维导图" loading="lazy" />'
-           + '<figcaption class="ppt-cap">'+t.imgCap+'</figcaption>'
-           + '</figure>';
-    }
+    const tasks={
+      observe:['暂时不落子，找出双方接触的地方。','各挑一块最弱的棋，说明它缺眼位、出路还是联络。'],
+      goal:['用一句话说出你想保住什么。','假设对方先走，哪一手会让这个目标落空？'],
+      layout:['找空角，再比较靠近己方和对方角子的两个点。','试着解释这一手是占角、挂角还是守角。'],
+      midgame:['先检查断点和气紧的棋块。','把攻与守各摆一条变化，比较哪一方拿到先手。']
+    };
+    if(tasks[key]) body+=reviewCard('棋盘前试一试 · '+t.name,tasks[key]);
+    if(key==='layout') body+='<a class="walk-link" href="/buju-practice.html">用三道题练习占角、挂角和守角 →</a>';
 
     if (t.hint) {
       body += '<div class="adv-hint">'+t.hint+'</div>';
@@ -484,35 +472,6 @@
     });
   }
 
-  // ---- lightbox（PPT 原图放大） ----
-  (function(){
-    var overlay = document.createElement('div');
-    overlay.className = 'lightbox-overlay';
-    overlay.innerHTML = '<button class="lightbox-close" aria-label="关闭">✕ 关闭</button><img alt="围棋课件大图预览" />';
-    document.body.appendChild(overlay);
-    var lbImg = overlay.querySelector('img');
-    function open(src, alt){
-      lbImg.src = src;
-      lbImg.alt = alt || '';
-      overlay.classList.add('show');
-      document.body.style.overflow = 'hidden';
-    }
-    function close(){
-      overlay.classList.remove('show');
-      lbImg.src = '';
-      document.body.style.overflow = '';
-    }
-    overlay.addEventListener('click', close);
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
-    document.addEventListener('click', function(e){
-      var fig = e.target.closest && e.target.closest('.ppt-figure');
-      if (!fig) return;
-      if (fig.closest('.lightbox-overlay')) return;
-      var src = fig.getAttribute('data-lightbox') || (fig.querySelector('img') && fig.querySelector('img').src);
-      var alt = fig.querySelector('img') ? fig.querySelector('img').alt : '';
-      if (src) open(src, alt);
-    });
-  })();
 })();
 // ===== 模块 F · 学情反馈单 =====
 (function(){

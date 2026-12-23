@@ -56,7 +56,7 @@
   <!-- P2: 禁用 JS 时隐藏 splash 遮罩，避免用户被永久卡在开启页 -->
   <noscript><style>#ink-landing-mask{display:none !important}</style></noscript>
   <!-- P0-3: crypto-js/xlsx 改为按需动态加载（本地 /assets/vendor/），首屏不再阻塞 -->
-<script defer src="/assets/js/site.js"></script>
+<script defer src="/assets/js/site.js?v=mobile-2"></script>
 
 <!-- ===== LUOBO-SEO-META-V1 START ===== -->
 <meta property="og:image:alt" content="萝卜干围棋教育 · 家校共育四书">
@@ -170,6 +170,72 @@
   </script>
   <!-- ===== LUOBO-JSONLD-V2 END ===== -->
 
+<style>#showcase .showcase-dots{display:flex;justify-content:center;align-items:center;gap:5px;margin:6px auto 0}
+#showcase .showcase-dot,#rotateShow{display:grid;place-items:center;background:transparent;color:#624737;min-width:48px;width:auto;height:44px;font:600 14px/1.3 "PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px;border:0;border-radius:10px;cursor:pointer}
+#showcase .showcase-dot.active{background:#f1e3d2;color:#912c1f;box-shadow:inset 0 0 0 1px #c79979}
+#showcase .showcase-dot:after{content:none}#rotateShow{color:#225647}
+#rotateShow:before{content:'▷';margin-right:5px}#rotateShow{display:flex}
+#rotateShow[aria-label="暂停轮播"]:before{content:'Ⅱ'}
+.walk{margin:16px 0;border:1px solid #cbd9ca;border-radius:12px;background:#f3f7ef;font:16px/1.8 "PingFang SC","Microsoft YaHei",sans-serif;color:#254939}
+.walk summary{padding:14px 18px;min-height:48px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.walk summary::-webkit-details-marker{display:none}.walk summary:after{content:'＋';font-size:20px}.walk[open] summary:after{content:'−'}
+#practice-guide .walk ol{list-style:decimal;padding:0 20px 14px 39px;margin:0}#practice-guide .walk li{display:list-item;padding:3px;color:#254939;line-height:1.8}
+#practice-guide .walk li:before{content:none}
+.walk-link{color:#8f3326;text-decoration:underline;text-underline-offset:4px;display:block;padding:10px 0}
+#practice-guide :focus-visible,#showcase :focus-visible{outline:3px solid #1c6454;outline-offset:2px}
+@media(max-width:900px){
+#ink-landing-mask{display:none!important}
+#hero .hero-subtitle{font:15px/1.85 "PingFang SC","Microsoft YaHei",sans-serif;color:#585148;padding:0 4px}
+#hero a.nav-toggle{border-radius:10px;min-height:48px;font:600 15px/1.45 "PingFang SC","Microsoft YaHei",sans-serif!important;padding:13px clamp(12px,5vw,28px)!important;display:inline-flex!important;align-items:center;justify-content:center}
+#hero .hero-cta-btn{box-shadow:0 4px 12px #94342421}
+#mobileTabbar{box-shadow:0 -3px 14px #412a160d;background:#fffcf6fa}
+#mobileTabbar .mobile-tabbar-label{font:500 12px/1.35 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}
+#mobileTabbar a{min-height:52px;color:#504940}
+#mobileTabbar a.active,#mobileTabbar a.cta-hot{color:#972e20}
+#mobileTabbar a.active:before{content:"";position:absolute;top:0;width:25px;border-top:3px solid #a83c2a;border-radius:3px}
+#mobileTabbar a{position:relative}
+#showcase .showcase-caption{font-size:14px;color:#594639}
+#practice-guide .quiztype-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#practice-guide .quiztype-card{min-width:0;padding:13px 10px;overflow-wrap:anywhere}
+#practice-guide .adv-tab{min-height:44px}
+#practice-guide .adv-tabs{display:grid;grid-template-columns:1fr 1fr}
+#tools .tab-bar {display:flex;flex-wrap:wrap;gap:6px}
+}
+#showcase .showcase-slide{transition:opacity .25s ease}
+#showcase .showcase-slide:not(.active){visibility:hidden}
+#showcase .showcase-slide:not([data-idx="2"]){align-items:flex-start;overflow-y:auto}
+#showcase .schedule-card{max-height:100%;height:100%}
+@media(max-width:900px){
+#hero .hero-h1 .ch{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+#showcase .showcase-container{display:flex;flex-direction:column}
+#showcase .showcase-dots{order:-2;margin:0 auto 10px}
+#showcase .showcase-caption{order:-1;margin:0 auto 12px}
+#showcase .showcase-frame{min-height:0;height:clamp(340px,52vh,490px);border-radius:16px;background:#f3ede1}
+#showcase .showcase-slide{padding:7px}
+#showcase .showcase-slide .schedule-card{padding:14px;border-radius:11px;border:0}
+#showcase .col-list li{font-size:14px;line-height:1.85}
+#showcase .col-list .li-month{font-size:13px}
+#showcase .col-src,#showcase .schedule-sub{font-size:13px}
+#showcase .col-title{font-size:16px}
+#showcase .schedule-grid{grid-template-columns:1fr}
+#showcase .col-list-two{column-count:1}
+#showcase>.fade-in{padding-inline:16px}
+}
+@media(max-width:900px){
+#showcase .schedule-sub,#showcase .schedule-title{display:none}
+#showcase .schedule-head{display:none}
+#showcase .schedule-grid{margin:0}
+#showcase .schedule-card{padding:0!important;border-radius:10px;scrollbar-width:thin;scrollbar-color:#cdb497 transparent}
+#showcase .schedule-col{border-top:0;border-radius:10px;padding:13px 16px}
+#showcase .schedule-col+.schedule-col{border-top:2px solid #bca07b}
+#showcase .showcase-caption{font-size:15px;font-weight:600;color:#524036}
+#showcase .showcase-frame{padding:0!important}
+#showcase .showcase-products-grid{width:100%}
+#showcase .col-list li{line-height:1.9}
+#hero .hero-subtitle{font-size:clamp(13px,3.8vw,16px);letter-spacing:0}
+#hero .hero-h1{font-size:clamp(22px,6.6vw,31px)!important}
+#hero .hero-h1 .ch{transition:none!important}
+}</style>
 </head>
 <body>
 <!-- 第一期 #1:颗粒覆层(高频 feTurbulence,multiply 混合,消除数字产品塑料感)
@@ -245,11 +311,11 @@
     <!-- 第一期 #3:去掉 Tailwind text-3xl md:text-6xl leading-snug tracking-wider,改由 .hero-h1 CSS clamp 控制巨型字排版 -->
     <h1 class="hero-h1 mt-2 font-bold"><span class="ch">让</span><span class="ch">围</span><span class="ch">棋</span><span class="ch">，</span><span class="ch">成</span><span class="ch">为</span><span class="ch">每</span><span class="ch">个</span><span class="ch">普</span><span class="ch">通</span><span class="ch">孩</span><span class="ch">子</span><br><span class="ch">都</span><span class="ch">能</span><span class="ch">享</span><span class="ch">受</span><span class="ch">的</span><span class="ch">智</span><span class="ch">力</span><span class="ch">教</span><span class="ch">育</span></h1>
     <p class="hero-subtitle mt-4 md:mt-6 text-sm md:text-base text-gray-soft tracking-wide leading-relaxed" style="max-width:520px;margin-left:auto;margin-right:auto;">
-      十多年围棋教育深耕 · 四本家校共育手册 · 全国机构都在用的教学体系
+      十多年围棋教学经验，四本家校共育手册。<br>和老师、家长一起陪孩子学棋。
     </p>
     <div class="mt-6 md:mt-8 flex flex-wrap gap-4 justify-center">
-      <a href="#contact" class="hero-cta-btn nav-toggle" data-target="contact" style="display:inline-block;background:var(--seal);color:#fff;padding:.85rem 2rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;border:none;cursor:pointer;transition:background .2s,transform .15s;text-decoration:none">预约试听</a>
-      <a href="#teaching" class="nav-toggle" data-target="teaching" style="display:inline-block;border:1px solid var(--ink);color:var(--ink);padding:.85rem 2rem;font-size:.95rem;letter-spacing:.06em;transition:background .2s;text-decoration:none">了解课程</a>
+      <a href="#contact" class="hero-cta-btn nav-toggle" data-target="contact" style="display:inline-block;background:var(--seal);color:#fff;padding:.85rem 2rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;border:none;cursor:pointer;transition:background .2s,transform .15s;text-decoration:none">加微信约试听</a>
+      <a href="#teaching" class="nav-toggle" data-target="teaching" style="display:inline-block;border:1px solid var(--ink);color:var(--ink);padding:.85rem 2rem;font-size:.95rem;letter-spacing:.06em;transition:background .2s;text-decoration:none">教学方法</a>
     </div>
   </div>
   <!-- 第一期 #4:竖排点睛(桌面 ≥901px 专属,移动端隐藏避免挤压;两列 vertical-rl 从右到左:棋以载道/教以成人) -->
@@ -278,7 +344,7 @@
       <div class="showcase-frame">
         
 <div class="showcase-slide active" data-idx="0">
-  <div class="schedule-card">
+  <div class="schedule-card" tabindex="0" role="region" aria-label="分享课表，可上下滚动">
     <div class="schedule-head">
       <div class="schedule-title">萝卜干 · 分享课表</div>
       <div class="schedule-sub">2026 下半年 · 区内围棋教育分享</div>
@@ -286,7 +352,7 @@
     <div class="schedule-grid">
       <!-- Q3 · 短视频招生课 10 讲 -->
       <div class="schedule-col">
-        <div class="col-badge">Q3 · 7-9 月 · 进行中</div>
+        <div class="col-badge">第三季度 · 7–9 月</div>
         <div class="col-title">围棋短视频招生课 · 10 讲</div>
         <div class="col-src">每周 1 节 / 每节 60 分钟</div>
         <ol class="col-list">
@@ -307,7 +373,7 @@
       </div>
       <!-- Q4 · 教师 90 天成长营 20 讲 -->
       <div class="schedule-col">
-        <div class="col-badge col-badge-q4">Q4 · 10-12 月 · 预告</div>
+        <div class="col-badge col-badge-q4">第四季度 · 10–12 月</div>
         <div class="col-title">围棋教师 90 天成长营 · 20 讲</div>
         <div class="col-src">源自《围棋教师成长手册》</div>
         <ol class="col-list col-list-two">
@@ -371,11 +437,12 @@
   </div>
 </div>
       </div>
-      <div class="showcase-caption" id="showcase-caption">2026 下半年 · 分享课表</div>
-      <div class="showcase-dots">
+      <div class="showcase-caption" id="showcase-caption" aria-live="polite">2026 下半年 · 分享课表</div>
+      <div class="showcase-dots" role="group" aria-label="切换展示内容">
         <button class="showcase-dot active" data-idx="0" aria-label="课表"></button>
         <button class="showcase-dot" data-idx="1" aria-label="最新产物"></button>
         <button class="showcase-dot" data-idx="2" aria-label="家校共育四书"></button>
+        <button id="rotateShow" type="button" aria-label="播放轮播">播放</button>
       </div>
     </div>
   </div>
@@ -415,9 +482,9 @@
       <a href="#tools" class="nav-toggle dir-card" data-target="tools">
         <div class="dir-num" aria-hidden="true">肆</div>
         <div class="dir-cat">工 具</div>
-        <div class="dir-name">教学工具下载</div>
+        <div class="dir-name">教学工具箱</div>
         <p class="dir-hook">老师用得上的课堂模板、量规与教研表格。</p>
-        <div class="dir-meta"><span>13 件 · 可下载</span><span class="dir-arrow" aria-hidden="true">→</span></div>
+        <div class="dir-meta"><span>13 项 · 在线使用</span><span class="dir-arrow" aria-hidden="true">→</span></div>
       </a>
       <a href="#parent-roadmap" class="nav-toggle dir-card" data-target="parent-roadmap">
         <div class="dir-num" aria-hidden="true">伍</div>
@@ -1507,10 +1574,8 @@
       <div class="practice-module">
         <div class="practice-module-title">模块 B · 题目类型判断器</div>
         <div class="practice-module-desc">拿到一道题，第一件事不是算变化，是分类——点击卡片看该类型的做题次序。</div>
-        <figure class="ppt-figure" data-lightbox="assets/ppt/quiztype_flow.png">
-          <img src="assets/ppt/quiztype_flow.png" alt="通用做题次序 · 五步鱼骨图" loading="lazy" />
-          <figcaption class="ppt-cap">通用做题次序 · 五步鱼骨图（点击放大）</figcaption>
-        </figure>
+        <details class="walk"><summary>做题前，先看这五步</summary>
+<ol><li>确认轮到哪一方。</li><li>圈出要解决的棋块。</li><li>说出目标，例如做活、破眼或联络。</li><li>选两个落点，分别替对方找最强回应。</li><li>把变化摆到结果明确，再检查有没有漏算。</li></ol></details>
         <div class="quiztype-grid" id="quiztype-grid"></div>
         <div class="quiztype-detail" id="quiztype-detail"></div>
       </div>
@@ -1877,11 +1942,8 @@
 <!-- ===== LUOBO-TOOLS-V2 START ===== -->
 <section id="tools" class="bg-paper py-24 border-y border-line collapsible">
   <div class="container mx-auto px-4">
-    <h2 class="text-center text-3xl md:text-4xl mb-4">教学工具下载</h2>
-    <p class="tools-intro">
-      三档十三工具，把这些年一线沉淀的招生 SOP、家长沟通话术、学棋常识、六商教育、SGF 打谱器——
-      全部落到可复制、可打印、可直接用的形态。老师、校长、家长各取所需。
-    </p>
+    <h2 class="text-center text-3xl md:text-4xl mb-4">教学工具箱</h2>
+    <p class="tools-intro">选择使用场景，在线查看工具。协议模板和复盘速查表可下载，学情反馈单可导出个人结果。</p>
     
     <div class="tab-bar">
       <button class="tab-btn active" data-tab="teacher">🎯 老师日常<span class="tab-count">5</span></button>
@@ -2943,7 +3005,7 @@ AI 是训练工具，不是老师替身<br>
     </div>
     <!-- ===== LUOBO-C3-DUANWEI v1.0 PANEL END ===== -->
 
-    <div class="print-hint">所有工具支持 Ctrl+P 打印。全部内容也可截图分享。</div>
+    <div class="print-hint">可下载的模板和速查表均有标注。请在分享练习结果前核对个人信息。</div>
   </div>
 </section>
 
@@ -3862,7 +3924,7 @@ AI 是训练工具，不是老师替身<br>
   <a href="#teaching" class="nav-toggle" data-target="teaching">教学理念</a>
   <a href="#parent-roadmap" class="nav-toggle" data-target="parent-roadmap">家长路线图</a>
   <!-- ===== LUOBO-TOOLS-NAV-V2 START ===== -->
-  <a href="#tools" class="nav-toggle" data-target="tools">教学工具下载</a>
+  <a href="#tools" class="nav-toggle" data-target="tools">教学工具箱</a>
   <!-- ===== LUOBO-TOOLS-NAV-V2 END ===== -->
 
   <a href="#culture" class="nav-toggle" data-target="culture">围棋文化</a>
@@ -3946,13 +4008,13 @@ AI 是训练工具，不是老师替身<br>
       <svg class="ico tb-ico" aria-hidden="true"><use href="#i-books"/></svg>
       <span class="mobile-tabbar-label">学习园地</span>
     </a>
-    <a href="/thinking-toolbox.html" data-tab="toolbox" aria-label="思维训练室">
+    <a href="/thinking-toolbox.html" data-tab="toolbox" aria-label="思维训练">
       <svg class="ico tb-ico" aria-hidden="true"><use href="#i-toolbox"/></svg>
-      <span class="mobile-tabbar-label">思维训练室</span>
-    </a>
-    <a href="#brain-training" data-tab="brain" class="nav-toggle" data-target="brain-training" aria-label="思维训练">
-      <svg class="ico tb-ico" aria-hidden="true"><use href="#i-board"/></svg>
       <span class="mobile-tabbar-label">思维训练</span>
+    </a>
+    <a href="/buju-practice.html" data-tab="layout" aria-label="布局练习">
+      <svg class="ico tb-ico" aria-hidden="true"><use href="#i-board"/></svg>
+      <span class="mobile-tabbar-label">布局练习</span>
     </a>
     <a href="#contact" data-tab="contact" class="nav-toggle" data-target="contact" aria-label="联系我们">
       <svg class="ico tb-ico" aria-hidden="true"><use href="#i-chat"/></svg>

@@ -456,6 +456,7 @@
   .ability-panel{display:none}
   .ability-panel.active{display:block;animation:fadein .3s ease}
 </style>
+<style>@media(max-width:580px){.tabs{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:4px;overflow:visible;border:0;background:#efece4;border-radius:12px;padding:4px}.tabs .tab{white-space:normal;line-height:1.45;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;color:#524d45;min-height:48px;padding:5px 4px;border-radius:9px}.tabs .tab.active{color:#943623;background:white;box-shadow:0 1px 5px #472a1417}.tabs .tab:focus-visible{outline:2px solid #18574f}.schedule-card{padding:19px}}</style>
 </head>
 <body>
 
@@ -470,7 +471,7 @@
     </a>
     <nav class="top-nav">
       <a href="/#tools" class="hide-sm">全部学习</a>
-      <a href="/#parents" class="hide-sm">家长专区</a>
+      <a href="/#parent-roadmap" class="hide-sm">家长专区</a>
       <a href="/#contact" class="cta">联系老师</a>
     </nav>
   </div>
@@ -620,8 +621,8 @@
   </div>
 
   <div class="tabs">
-    <button class="tab active" data-target="week1">第一周 · 定式专项</button>
-    <button class="tab" data-target="week2">第二周 · 决策能力</button>
+    <button class="tab active" data-target="week1">第一周 · 定式</button>
+    <button class="tab" data-target="week2">第二周 · 决策</button>
     <button class="tab" data-target="routine">日常规范</button>
   </div>
 
@@ -942,7 +943,7 @@
 <footer class="site-footer">
   <div class="links">
     <a href="/#tools">全部学习</a>
-    <a href="/#parents">家长专区</a>
+    <a href="/#parent-roadmap">家长专区</a>
     <a href="/#contact">联系老师</a>
     <a href="/">返回首页</a>
   </div>

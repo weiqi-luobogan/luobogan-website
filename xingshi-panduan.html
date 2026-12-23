@@ -468,6 +468,7 @@ section:last-of-type{border-bottom:none}
 }
   </script>
 
+<style>@media(max-width:720px){.nav-inner{scrollbar-width:thin;scrollbar-color:#ba9374 transparent;scroll-padding-inline:14px}.nav-link.active{background:#f4e5d6;border-radius:7px 7px 0 0}.nav-link{font-size:14px;min-height:45px}.nav-inner::-webkit-scrollbar{display:block;height:3px}.nav-inner::-webkit-scrollbar-thumb{background:#ba9374;border-radius:5px}}</style>
 </head>
 <body>
 
@@ -1352,7 +1353,16 @@ window.addEventListener('scroll', () => {
     if (window.scrollY >= s.offsetTop - 120) current = s.id;
   });
   navLinks.forEach(l => {
-    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    const on = l.hash === '#' + current;
+    if (on && !l.classList.contains('active')) {
+      const rail = l.parentElement;
+      const edge = rail.getBoundingClientRect(), item = l.getBoundingClientRect();
+      if (item.left < edge.left+6 || item.right > edge.right-6) {
+        rail.scrollLeft += item.left-edge.left-(rail.clientWidth-item.width)/2;
+      }
+    }
+    l.classList.toggle('active', on);
+    if(on)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');
   });
 });
 

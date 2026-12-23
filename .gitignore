@@ -28,3 +28,13 @@ Thumbs.db
 
 # Tailwind 构建中间件（保留最终产物 assets/css/tailwind.min.css 到版本控制）
 tailwind.input.css.map
+
+# Public site: keep editable slide decks and full-size lesson artwork outside the web root.
+/assets/ppt/
+*.[pP][pP][tT]
+*.[pP][pP][tT][xXmM]
+*.[pP][pP][sS]
+*.[pP][pP][sS][xXmM]
+*.[pP][oO][tT][xXmM]
+*.[oO][dD][pP]
+*.[kK][eE][yY]
