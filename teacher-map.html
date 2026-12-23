@@ -2,14 +2,20 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>独立围棋老师，你现在卡在哪？ | 萝卜干 · 围棋教育</title>
   <meta name="description" content="独立围棋老师六大困境与破局方案。教学体系、效率工具、招生转化、家长沟通、同行社群、个人品牌——缺哪块补哪块。">
   <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
   <meta name="theme-color" content="#F5F0E6">
   <link rel="stylesheet" href="/assets/css/tailwind.min.css">
-  <link href="/assets/fonts/fonts.css" rel="stylesheet">
+  <script>
+if(window.matchMedia('(min-width:901px)').matches&&!/MicroMessenger/i.test(navigator.userAgent)){
+ const fonts=document.createElement('link');
+ fonts.rel='stylesheet';fonts.href='/assets/fonts/fonts.css';
+ document.head.appendChild(fonts);
+}
+</script>
   <style>
     :root {
       --ink: #1a1a1a;
@@ -191,7 +197,13 @@
       body { background: #fff; }
     }
   </style>
-</head>
+<style>
+@media(max-width:900px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
+}
+</style></head>
 <body>
 
   <nav class="top-nav">
@@ -287,8 +299,8 @@
   <section class="cta">
     <div class="cta-title">想聊聊你的情况？</div>
     <div class="cta-buttons">
-      <a href="https://u.wechat.com/MO3D4Z7qP9r7f8ZbJ7X7Zb8" target="_blank" class="cta-btn primary">加微信聊</a>
-      <a href="/#contact" class="cta-btn outline">了解更多</a>
+      <a href="/#contact" class="cta-btn primary">加微信聊</a>
+      <a href="/#projects" class="cta-btn outline">查看课程与师训</a>
     </div>
     <p class="cta-wechat">微信：<strong>yxwq0909</strong> · 官网：<strong>weiqiluobogan.com</strong></p>
   </section>

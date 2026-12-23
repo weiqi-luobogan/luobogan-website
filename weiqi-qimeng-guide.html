@@ -2,8 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="/assets/fonts/fonts.css" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+if(window.matchMedia('(min-width:901px)').matches&&!/MicroMessenger/i.test(navigator.userAgent)){
+ const fonts=document.createElement('link');
+ fonts.rel='stylesheet';fonts.href='/assets/fonts/fonts.css';
+ document.head.appendChild(fonts);
+}
+</script>
 <style>
 :root{
   --ink:#1a1a1a; --ink-soft:#2a2a2a; --ink-mute:#5a544a;
@@ -212,7 +218,13 @@ body{background:var(--paper);color:var(--ink);font-family:'Noto Serif SC','ÊÄùÊ∫
 }
   </script>
 
-</head>
+<style>
+@media(max-width:900px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
+}
+</style></head>
 <body>
 
 <!-- ===== Header ===== -->

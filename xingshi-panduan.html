@@ -2,8 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="/assets/fonts/fonts.css" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+if(window.matchMedia('(min-width:901px)').matches&&!/MicroMessenger/i.test(navigator.userAgent)){
+ const fonts=document.createElement('link');
+ fonts.rel='stylesheet';fonts.href='/assets/fonts/fonts.css';
+ document.head.appendChild(fonts);
+}
+</script>
 <style>
 /* ============ RESET & BASE ============ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -469,7 +475,13 @@ section:last-of-type{border-bottom:none}
   </script>
 
 <style>@media(max-width:720px){.nav-inner{scrollbar-width:thin;scrollbar-color:#ba9374 transparent;scroll-padding-inline:14px}.nav-link.active{background:#f4e5d6;border-radius:7px 7px 0 0}.nav-link{font-size:14px;min-height:45px}.nav-inner::-webkit-scrollbar{display:block;height:3px}.nav-inner::-webkit-scrollbar-thumb{background:#ba9374;border-radius:5px}}</style>
-</head>
+<style>
+@media(max-width:900px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
+}
+</style></head>
 <body>
 
 <!-- TOP BAR -->

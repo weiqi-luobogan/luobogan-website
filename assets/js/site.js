@@ -528,6 +528,10 @@ let cur=0,timer=0;
     slides.forEach((slide,k)=>{
       slide.classList.toggle('active',k===i);
       slide.inert=k!==i;
+      if(k===i){
+        const cover=slide.querySelector('[data-lazy-cover]');
+        if(cover&&!cover.hasAttribute('src'))cover.src=cover.dataset.lazyCover;
+      }
     });
     dots.forEach((el,k)=>{
       el.classList.toggle('active',k===i);
@@ -665,7 +669,14 @@ function hideParentGuide(){
       if(vt[k] && typeof vt[k].catch === 'function') vt[k].catch(function(){});
     });
   }
-const initialTitle=document.title;
+  const initialTitle=document.title;
+  // 在内置浏览器保留当前网页的返回路径。
+  if(/MicroMessenger/i.test(navigator.userAgent)){
+    document.addEventListener('click',e=>{
+      const link=e.target.closest('a[target="_blank"]');
+      if(link && link.origin===location.origin && !link.hasAttribute('download'))link.removeAttribute('target');
+    },true);
+  }
   function panelFromHash(){
     const key=location.hash==='#parents'?'parent-roadmap':location.hash.slice(1);
     return document.getElementById(key)?.classList.contains('collapsible') ? key : '';
@@ -2236,7 +2247,7 @@ window.__luoboDialog = (function(){
     setTimeout(function(){
       if(!activePanel) return;
       var list = visibleFocusables(activePanel);
-      if(list.length){ list[0].focus({preventScroll:true}); }
+      if(panel.id==='contact'){panel.tabIndex=-1;panel.focus({preventScroll:true})}else if(list.length){list[0].focus({preventScroll:true});}
       else { activePanel.setAttribute('tabindex', '-1'); activePanel.focus(); }  // 纯文本面板：聚焦容器本身
     }, 80);
   }
@@ -2322,4 +2333,75 @@ window.__luoboDialog = (function(){
   // 初始化已有 tab 组
   var groups = document.querySelectorAll('#tools, #daily-ritual-panel, #mm-panel, #abilitytest, .test-tabs');
   for(var g=0; g<groups.length; g++){ initTabAria(groups[g]); }
+})();
+
+;
+// 身份仅在当前标签页保留。链接仍使用站内原有的面板和页面。
+(function(){
+  const tabs=Array.from(document.querySelectorAll('.start-switch [role="tab"]'));
+  const roleKey='luobo:home:role';
+  function activate(i){
+    tabs.forEach((btn,n)=>{
+      btn.setAttribute('aria-selected',String(i===n));
+      btn.tabIndex=i===n?0:-1;
+      document.getElementById(btn.getAttribute('aria-controls')).hidden=i!==n;
+    });
+    const role=tabs[i].id.slice(7);
+    const cta=document.querySelector('.start-cta .hero-cta-btn');
+    cta.textContent=i===1?'加微信聊教学':'加微信约试听';
+    const header=document.querySelector('#hero');
+    header.setAttribute('data-role-view',role);
+    try{sessionStorage.setItem(roleKey,role)}catch{}
+  }
+  let chosen=0;
+  try{chosen=Math.max(0,tabs.findIndex(el=>el.id==='choose-'+sessionStorage.getItem(roleKey)))}catch{}
+  if(tabs.length)activate(chosen);
+  tabs.forEach((btn,i)=>{
+    btn.addEventListener('click',()=>activate(i));
+    btn.addEventListener('keydown',e=>{
+      const to={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];
+      if(to==null)return;
+      e.preventDefault();e.stopPropagation();activate(to);tabs[to].focus();
+    });
+  });
+  const wx=document.getElementById('contact');
+  const field=document.getElementById('wx-id'),copy=document.getElementById('wx-copy');
+  if(!wx||!field||!copy)return;
+  const qr=document.getElementById('wx-qr'),info=document.getElementById('wx-instructions');
+  const status=document.getElementById('wx-status');
+  const isWX=/MicroMessenger/i.test(navigator.userAgent);
+  const shortHelp='也可以长按微信号，手动复制。';
+  function showContact(){
+    if(!wx.classList.contains('open'))return;
+    document.getElementById('wx-lead').textContent=['咨询试听、围棋启蒙与家长陪伴','咨询教师培训、教学交流与合作','咨询试听、练棋与学习安排'][Math.max(0,tabs.findIndex(el=>el.getAttribute('aria-selected')==='true'))];
+    info.textContent=isWX?'长按图片，识别二维码。':matchMedia('(max-width:900px)').matches?'复制微信号，打开微信搜索添加。':'用微信扫一扫，或复制微信号添加。';
+    status.textContent=shortHelp;
+    copy.textContent='复制微信号';
+    if(!qr.hasAttribute('src'))qr.src=qr.dataset.src;
+    if(qr.parentElement.hidden)info.textContent='请用下方微信号搜索添加。';
+  }
+  qr.addEventListener('error',()=>{qr.parentElement.hidden=true;info.textContent='二维码暂时无法显示，请用微信号搜索添加。'});
+  new MutationObserver(showContact).observe(wx,{attributes:true,attributeFilter:['class']});
+  showContact();
+  field.addEventListener('click',()=>field.select());
+  copy.addEventListener('click',async()=>{
+    let ok=false;
+    try{
+      if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+        await navigator.clipboard.writeText(field.value);ok=true;
+      }
+    }catch{}
+    if(!ok){
+      field.focus({preventScroll:true});field.select();field.setSelectionRange(0,field.value.length);
+      try{ok=document.execCommand('copy')===true}catch{}
+    }
+    if(ok){
+      copy.textContent='已复制';
+      status.textContent='微信号已复制，请在微信的“添加朋友”中粘贴搜索。';
+    }else{
+      copy.textContent='再试一次';
+      status.textContent='没有自动复制。请长按上方微信号，选择“复制”。';
+    }
+    status.scrollIntoView({block:'nearest'});
+  });
 })();

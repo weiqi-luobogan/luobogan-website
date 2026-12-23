@@ -2,10 +2,16 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
-  <link href="/assets/fonts/fonts.css" rel="stylesheet">
+  <script>
+if(window.matchMedia('(min-width:901px)').matches&&!/MicroMessenger/i.test(navigator.userAgent)){
+ const fonts=document.createElement('link');
+ fonts.rel='stylesheet';fonts.href='/assets/fonts/fonts.css';
+ document.head.appendChild(fonts);
+}
+</script>
   <style>
     /* ==================== 基础变量 · 沿用官网水墨风 ==================== */
     :root {
@@ -1038,7 +1044,13 @@
 }
   </script>
 
-</head>
+<style>
+@media(max-width:900px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
+}
+</style></head>
 <body>
 
 <!-- ==================== 顶部导航 ==================== -->

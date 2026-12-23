@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>思维训练室 | 萝卜干 · 围棋教育</title>
 <meta name="description" content="围棋思维训练室：专注力测试、能力自评与思维训练卡片，把围棋里练出来的脑力用到学习与生活上。">
 <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
@@ -10,12 +10,24 @@
 <meta name="theme-color" content="#F5F0E6">
 <link rel="stylesheet" href="/assets/css/tailwind.min.css">
 <!-- 九期：fonts.css 移出渲染阻塞路径（同 index.html）。media=print 触发下载不阻塞，onload 切 all 应用，font-display:swap 已在，noscript 兜底。preload 实测更慢故不用 -->
-<link rel="stylesheet" href="/assets/fonts/fonts.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/fonts/fonts.css"></noscript>
+<script>
+if(window.matchMedia('(min-width:901px)').matches&&!/MicroMessenger/i.test(navigator.userAgent)){
+ const fonts=document.createElement('link');
+ fonts.rel='stylesheet';fonts.href='/assets/fonts/fonts.css';
+ document.head.appendChild(fonts);
+}
+</script>
+
 <link rel="stylesheet" href="/assets/css/site-core.css">
 <link rel="stylesheet" href="/assets/css/site-panels.css">
 <style>/* 独立页：思维训练室段落常态显示（首页中为点击展开的折叠面板） */ #brain-training.collapsible{display:block;position:static;inset:auto;overflow:visible}</style>
-</head>
+<style>
+@media(max-width:900px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
+}
+</style></head>
 <body>
 <header style="position:sticky;top:0;z-index:60;background:var(--paper,#f8f5ef);border-bottom:1px solid var(--line,#e6e0d5);display:flex;align-items:center;gap:12px;padding:10px 16px">
   <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink,#1a1a1a)">

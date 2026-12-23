@@ -3,10 +3,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>学习园地 | 萝卜干围棋教育</title>
 <meta name="description" content="每周一课，围棋老师自媒体招生系统方法论。互动学习页 + 定位卡生成器，边学边落笔。">
-<link href="../assets/fonts/fonts.css" rel="stylesheet">
+<script>
+if(window.matchMedia('(min-width:901px)').matches&&!/MicroMessenger/i.test(navigator.userAgent)){
+ const fonts=document.createElement('link');
+ fonts.rel='stylesheet';fonts.href='/assets/fonts/fonts.css';
+ document.head.appendChild(fonts);
+}
+</script>
 <link rel="icon" href="../assets/logo.webp" type="image/jpeg">
 <style>
   :root{
@@ -116,7 +122,13 @@
   footer.site-footer a{color:var(--seal)}
 </style>
 <style>@media(max-width:520px){.hero h1{font-size:clamp(23px,6.8vw,31px);letter-spacing:.02em;text-wrap:balance}.hero p{font-size:16px;line-height:1.85}}</style>
-</head>
+<style>
+@media(max-width:900px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
+}
+</style></head>
 <body>
 <header class="site-header">
   <div class="header-inner">

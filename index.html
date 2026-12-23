@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- P0-1: no-cache meta 三件套已移除，改由 vercel.json ETag 再验证策略接管 -->
   <!-- Favicon 全套（PNG/ICO 多尺寸，兼容 Bing/百度/Google 搜索快照抓取） -->
     <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any">
@@ -26,11 +26,17 @@
        ⚠ cascade 顺序关键：@font-face 同 family+descriptor 且 unicode-range 重叠时，文档序【后声明者胜】。
        故顺序为: 异步 fonts.css <link> → 全首页 face(无 unicode-range) → 首屏 face(带 unicode-range, 最后声明胜出)。
        首屏 face 的 unicode-range 精确等于 abovefold 字符集; 范围外字符落到全首页 face; 再外(弹层懒加载)落 fonts.css 分片。 -->
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/noto-sc-abovefold.woff2" crossorigin>
+  
   <!-- 九期：fonts.css(115KB/113个@font-face)移出渲染阻塞路径。media=print 触发下载但不阻塞首屏，onload 切回 all 应用；内部 font-display:swap 已在，文字先以系统字体显示再换入，noscript 兜底。注：preload as=style 本地 A/B(n=6) 实测反而更慢(高优先级预取与 site-core/LCP 抢带宽)，故用 print 模式，与 site-panels.css 一致。第四期起仅作子集外字符兜底。 -->
-  <link rel="stylesheet" href="/assets/fonts/fonts.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="/assets/fonts/fonts.css"></noscript>
-  <style>
+  <script>
+if(window.matchMedia('(min-width:901px)').matches&&!/MicroMessenger/i.test(navigator.userAgent)){
+ const fonts=document.createElement('link');
+ fonts.rel='stylesheet';fonts.href='/assets/fonts/fonts.css';
+ document.head.appendChild(fonts);
+}
+</script>
+  
+  <style media="(min-width:901px)">
     /* 第二级: 全首页子集 (index.html + site.js 全部非 emoji 字符), 普通优先级, 供首屏以下文字 */
     @font-face {
       font-family: 'Noto Serif SC';
@@ -56,7 +62,7 @@
   <!-- P2: 禁用 JS 时隐藏 splash 遮罩，避免用户被永久卡在开启页 -->
   <noscript><style>#ink-landing-mask{display:none !important}</style></noscript>
   <!-- P0-3: crypto-js/xlsx 改为按需动态加载（本地 /assets/vendor/），首屏不再阻塞 -->
-<script defer src="/assets/js/site.js?v=mobile-2"></script>
+<script defer src="/assets/js/site.js?v=wx-3"></script>
 
 <!-- ===== LUOBO-SEO-META-V1 START ===== -->
 <meta property="og:image:alt" content="萝卜干围棋教育 · 家校共育四书">
@@ -236,6 +242,96 @@
 #hero .hero-h1{font-size:clamp(22px,6.6vw,31px)!important}
 #hero .hero-h1 .ch{transition:none!important}
 }</style>
+<style>
+@media(max-width:900px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
+}
+</style><style>
+#hero{position:relative;isolation:isolate;background:linear-gradient(165deg,#fcfaf3,#f6f0df 70%,#e7ecdf);--route:#21584c}
+#hero[data-role-view=teacher]{--route:#8c3929}
+#hero[data-role-view=student]{--route:#2a536b}
+#hero .start-inner{width:min(590px,92%);margin:0 auto;text-align:center;position:relative;z-index:2}
+.start-eyebrow{font:600 13px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;color:#94412e;letter-spacing:.18em}
+.start-eyebrow:before,.start-eyebrow:after{content:"";width:22px;height:1px;background:#b17d53}
+.start-eyebrow i{display:none}
+#hero .hero-h1{font:700 clamp(26px,3vw,42px)/1.42 "Songti SC","STSong","SimSun",serif;letter-spacing:.03em;margin:9px 0 20px;color:#232f2b}
+#hero .start-switch{display:flex;gap:4px;background:#e9e5d9;padding:4px;border-radius:14px}
+.start-switch button{min-height:46px;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;color:#565852;font:600 16px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;border:0;background:none}
+.start-switch button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+.start-switch [aria-selected=true]{color:var(--route);background:#fffefa;box-shadow:0 1px 6px #44321d21}
+.start-path{background:#fffefa;border-radius:16px;margin:12px 0 0;box-shadow:0 8px 22px -14px #3c453d44;border:1px solid #ded8c9;overflow:hidden}
+.start-path[hidden],.wx-qr-wrap[hidden]{display:none!important}
+#hero .start-path a{color:var(--route);text-decoration:none;letter-spacing:0;touch-action:manipulation}
+#hero .start-path a.path-main,#hero .start-path a.path-main.nav-toggle{width:100%;display:flex!important;align-items:center;justify-content:space-between;gap:10px;text-align:left;font:700 21px/1.5 "Songti SC","SimSun",serif!important;padding:22px 24px!important;border-radius:0}
+.path-main small{display:block;font:400 15px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;color:#575e57;margin-top:4px}
+.path-main b{border-radius:50%;width:38px;height:38px;background:var(--route);display:grid;place-items:center;font:22px Arial;color:white;flex-shrink:0}
+#hero .path-pair{border-top:1px solid #e8e4db;display:grid;grid-template-columns:1fr 1fr}
+#hero .start-path .path-pair a{font:500 15px/1.5 "PingFang SC","Microsoft YaHei",sans-serif!important;min-height:52px;display:flex;justify-content:center;align-items:center;padding:8px!important;border-radius:0}
+.path-pair a+a{border-left:1px solid #e8e4db}
+.start-path a:hover,.start-path a:active{background:#f2f3eb}
+.start-cta{margin:18px auto 0;display:flex;justify-content:center;gap:14px}
+#hero .start-cta a{padding:12px 24px!important;background:#fffaf4;border:1px solid #bd9983;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font:600 15px/1.45 "PingFang SC","Microsoft YaHei",sans-serif!important;color:#8c3826;min-height:48px}
+#hero .start-cta a.hero-cta-btn{background:#a23725;color:#fff;border-color:#a23725}
+#hero :focus-visible,#contact :focus-visible{outline:3px solid #20658a;outline-offset:-3px}
+#hero .paper-view{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:0}
+#contact.collapsible.open{height:100vh;height:100dvh;overflow-y:auto;padding:clamp(44px,8vh,110px) 16px max(36px,env(safe-area-inset-bottom))!important}
+.wx-sheet{max-width:640px;margin:auto;text-align:center;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:#3b352b}
+.wx-kicker{font-size:13px;letter-spacing:.16em;color:#943421}
+#wx-heading{font:700 30px/1.5 "Songti SC","SimSun",serif;margin:3px 0}
+.wx-lead,.wx-note{color:#655d52;font-size:15px}
+.wx-body{border-radius:18px;background:white;border:1px solid #ddd3be;margin:22px auto 14px;display:flex;align-items:center;padding:24px;gap:26px;box-shadow:0 14px 28px -20px #46391d38}
+.wx-qr-wrap{flex:0 0 225px}
+#wx-qr{height:auto;width:100%;display:block;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+.wx-action{flex:1;min-width:0}
+#wx-instructions{color:#245246;font-weight:600;font-size:15px}
+.wx-line{display:flex;align-items:center;gap:6px;background:#f8f6ef;padding:10px 14px;border-radius:9px;margin:14px 0}
+.wx-line label{color:#675d50;font-size:14px;white-space:nowrap}
+#wx-id{min-width:0;width:100%;color:#243831;letter-spacing:.035em;text-align:center;font:700 22px/1.5 Arial;background:none;padding:0;border:0;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+#wx-copy{min-height:50px;width:100%;background:#1c5a49;border-radius:10px;color:white;font-weight:600;cursor:pointer}
+#wx-status{margin:9px auto 0;font-size:14px;color:#564936;min-height:24px}
+@media(max-width:900px){
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body>header.sticky>div{padding:10px 17px}
+body>header.sticky img{height:34px;width:34px}
+#mobileMenuBtn{top:8px!important}
+section#hero{padding-top:28px!important;padding-bottom:26px!important}
+#hero .start-inner{max-width:500px}
+#hero .hero-h1{font-size:clamp(21px,6.25vw,31px)!important;line-height:1.45!important;margin:8px auto 17px}
+#hero .start-path a.path-main,#hero .start-path a.path-main.nav-toggle{font-size:clamp(18px,5vw,21px)!important;padding:17px 16px!important}
+.path-main small{font-size:14px}
+#hero .start-cta a{flex:1;padding:10px 6px!important}
+#hero .start-cta{gap:10px;margin-top:14px}
+.start-switch button{font-size:15px;gap:5px}
+#hero .start-path .path-pair a{font-size:14px!important;min-height:48px}
+.start-switch button svg{width:19px;height:19px}
+#mobileTabbar{padding-bottom:env(safe-area-inset-bottom,0px)}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
+.collapsible.open{height:100dvh;overscroll-behavior:contain}
+#panelCloseBtn{top:max(12px,env(safe-area-inset-top,0px))}
+#contact.collapsible.open{padding-top:max(34px,env(safe-area-inset-top,0px))!important}
+.wx-body{display:block;max-width:410px;padding:4px 18px 14px;margin-top:14px}
+.wx-qr-wrap{margin:0 auto;max-width:min(69vw,220px,36vh)}
+.wx-note{font-size:14px}
+#wx-heading{font-size:26px}
+}
+@media(max-width:355px){.start-switch button{gap:4px;font-size:14px}.path-main b{width:32px;height:32px}#hero .start-path .path-pair a{font-size:13px!important}}
+@media(min-width:901px) and (max-height:720px){section#hero{padding-top:68px!important;padding-bottom:12px!important}#hero .hero-h1{font-size:30px;margin-bottom:10px}#hero .start-inner{max-width:500px}.start-cta{margin-top:12px}}
+
+#hero .start-switch svg{width:23px;height:23px}
+@media(min-width:901px){
+#hero .paper-view>path:first-child{display:none}
+#hero:after{content:"";position:absolute;top:15%;right:20%;width:clamp(50px,5vw,88px);aspect-ratio:1;background:#c85d3b25;border-radius:50%;pointer-events:none}
+#hero .paper-view{top:70px;height:calc(100% - 70px)}
+}
+@media(max-width:355px){
+#hero .start-path a.path-main.nav-toggle,#hero .start-path a.path-main{padding:15px 12px!important;gap:5px}
+.path-main small{font-size:13px}
+.wx-qr-wrap{max-width:183px}
+#contact.collapsible.open{padding-top:22px!important}
+}
+</style>
 </head>
 <body>
 <!-- 第一期 #1:颗粒覆层(高频 feTurbulence,multiply 混合,消除数字产品塑料感)
@@ -270,7 +366,7 @@
 <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-line">
   <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
     <a href="#hero" class="flex items-center gap-3">
-      <img src="assets/logo.webp" alt="萝卜干" class="h-9 w-9 object-contain">
+      <img src="assets/logo.webp" width="36" height="36" alt="萝卜干" class="h-9 w-9 object-contain">
       <span class="font-bold tracking-wider">萝卜干</span>
     </a>
     <nav class="hidden md:flex items-center gap-5 text-sm">
@@ -306,17 +402,41 @@
       <circle cx="27.78" cy="66.67" r="2.7" class="st-b"/>
     </g>
   </svg>
-  <div class="max-w-4xl mx-auto px-6 text-center fade-in">
-    <div class="hero-tag">LUO BO GAN · MISSION</div>
-    <!-- 第一期 #3:去掉 Tailwind text-3xl md:text-6xl leading-snug tracking-wider,改由 .hero-h1 CSS clamp 控制巨型字排版 -->
-    <h1 class="hero-h1 mt-2 font-bold"><span class="ch">让</span><span class="ch">围</span><span class="ch">棋</span><span class="ch">，</span><span class="ch">成</span><span class="ch">为</span><span class="ch">每</span><span class="ch">个</span><span class="ch">普</span><span class="ch">通</span><span class="ch">孩</span><span class="ch">子</span><br><span class="ch">都</span><span class="ch">能</span><span class="ch">享</span><span class="ch">受</span><span class="ch">的</span><span class="ch">智</span><span class="ch">力</span><span class="ch">教</span><span class="ch">育</span></h1>
-    <p class="hero-subtitle mt-4 md:mt-6 text-sm md:text-base text-gray-soft tracking-wide leading-relaxed" style="max-width:520px;margin-left:auto;margin-right:auto;">
-      十多年围棋教学经验，四本家校共育手册。<br>和老师、家长一起陪孩子学棋。
-    </p>
-    <div class="mt-6 md:mt-8 flex flex-wrap gap-4 justify-center">
-      <a href="#contact" class="hero-cta-btn nav-toggle" data-target="contact" style="display:inline-block;background:var(--seal);color:#fff;padding:.85rem 2rem;font-size:.95rem;font-weight:600;letter-spacing:.06em;border:none;cursor:pointer;transition:background .2s,transform .15s;text-decoration:none">加微信约试听</a>
-      <a href="#teaching" class="nav-toggle" data-target="teaching" style="display:inline-block;border:1px solid var(--ink);color:var(--ink);padding:.85rem 2rem;font-size:.95rem;letter-spacing:.06em;transition:background .2s;text-decoration:none">教学方法</a>
+  <svg class="paper-view" viewBox="0 0 480 540" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#cb6744" opacity=".15" d="M425 48a28 28 0 1 1-56 0 28 28 0 1 1 56 0"/>
+<path fill="#92ad98" opacity=".12" d="M0 135L18 125 28 129 45 118 60 128 81 111 98 130 131 135 190 164 230 181 297 146 335 132 362 109 375 112 399 87 407 91 421 77 432 79 465 52 480 60V540H0Z"/>
+<path fill="#84a38b" opacity=".1" d="M0 87L20 96 41 104 67 128 85 130 100 144 120 142 136 157 213 173 297 185 342 160 390 155 422 118 435 121 453 111 480 106V540H0Z"/>
+<path fill="#678975" opacity=".06" d="M0 171Q38 153 68 195T140 217L380 249 425 187 470 172 480 165V540H0Z"/>
+<path fill="#4c6c59" opacity=".1" d="M0 383L23 399 38 399 77 430 168 452 244 502 359 451 406 401 422 405 437 391 480 378V540H0Z"/>
+<path d="M49 49q7 -2 11 3 3 -7 10 -7M74 37q4 0 7 3 2 -4 8 -5" stroke="#6a715a" stroke-linecap="round" opacity=".65" fill="none"/>
+</svg>
+<div class="start-inner">
+    <div class="start-eyebrow"><i></i> 萝卜干围棋教育</div>
+    <h1 class="hero-h1">让围棋，成为每个普通孩子<br>都能享受的智力教育</h1>
+    <div class="start-switch" role="tablist" aria-label="选择身份">
+      <button id="choose-parent" role="tab" aria-controls="path-parent" aria-selected="true"><svg aria-hidden="true"><use href="#i-parent"/></svg>家长</button>
+      <button id="choose-teacher" role="tab" aria-controls="path-teacher" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-teacher"/></svg>老师</button>
+      <button id="choose-student" role="tab" aria-controls="path-student" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-board"/></svg>学员</button>
     </div>
+    <div class="start-path" role="tabpanel" id="path-parent" aria-labelledby="choose-parent">
+      <a href="#parent-roadmap" data-target="parent-roadmap" class="nav-toggle path-main">
+        <span>孩子学棋，家长怎么陪？<small>从启蒙到段位，分阶段陪伴。</small></span><b aria-hidden="true">→</b>
+      </a>
+      <div class="path-pair"><a href="/weiqi-qimeng-guide.html">启蒙陪伴手册</a><a href="/parents/duanwei-growth-guide.html">段位成长指南</a></div>
+    </div>
+    <div class="start-path" role="tabpanel" id="path-teacher" aria-labelledby="choose-teacher" hidden>
+      <a href="#teaching" data-target="teaching" class="nav-toggle path-main">
+        <span>这节围棋课，怎么上？<small>课堂案例、练棋建议和学情反馈。</small></span><b aria-hidden="true">→</b>
+      </a>
+      <div class="path-pair"><a class="nav-toggle" data-target="tools" href="#tools">教学工具箱</a><a href="/xxyd/">学习园地</a></div>
+    </div>
+    <div class="start-path" role="tabpanel" id="path-student" aria-labelledby="choose-student" hidden>
+      <a href="/buju-practice.html" class="path-main">
+        <span>今天，先走哪一步？<small>做三道题，分清占角、挂角和守角。</small></span><b aria-hidden="true">→</b>
+      </a>
+      <div class="path-pair"><a href="/sgf-viewer.html">打开棋谱</a><a href="/thinking-toolbox.html">思维训练</a></div>
+    </div>
+    <div class="start-cta"><a href="#contact" class="hero-cta-btn nav-toggle" data-target="contact">加微信约试听</a><a class="nav-toggle" data-target="projects" href="#projects">课程与师训</a></div>
   </div>
   <!-- 第一期 #4:竖排点睛(桌面 ≥901px 专属,移动端隐藏避免挤压;两列 vertical-rl 从右到左:棋以载道/教以成人) -->
   <div class="hero-vertical-type" aria-hidden="true">
@@ -433,7 +553,7 @@
 </div>
 <div class="showcase-slide" data-idx="2">
   <div class="mindmap-wrap">
-    <img src="assets/books/main.webp" alt="家校共育四书 全家福" class="mindmap-img" loading="lazy">
+    <img data-lazy-cover="assets/books/main.webp" alt="家校共育四书 全家福" class="mindmap-img" loading="lazy">
   </div>
 </div>
       </div>
@@ -714,27 +834,27 @@
 <!-- ===== 角色分流区 ===== -->
 <section id="role-router" class="bg-paper py-10 md:py-14 border-b border-line">
   <div class="max-w-4xl mx-auto px-6 fade-in text-center">
-    <h2 class="text-2xl md:text-3xl font-bold tracking-wider mb-2">你是谁？</h2>
-    <p class="text-sm text-gray-soft mb-8 tracking-wide">选一个身份，我带你走最近的路。</p>
+    <h2 class="text-2xl md:text-3xl font-bold tracking-wider mb-2">更多资源</h2>
+    <p class="text-sm text-gray-soft mb-8 tracking-wide">了解学棋阶段、教师成长与教研合作。</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <a href="#projects" class="nav-toggle role-card" data-target="projects">
+      <a href="#parent-roadmap" class="nav-toggle role-card" data-target="parent-roadmap">
         <span class="rc-num" aria-hidden="true">壹</span>
         <svg class="ico role-ico" aria-hidden="true"><use href="#i-parent"/></svg>
-        <div class="role-title">家长</div>
+        <div class="role-title">家长路线图</div>
         <p class="role-hook">想了解围棋启蒙<br>看看孩子怎么学</p>
         <span class="role-meta">进入 →</span>
       </a>
-      <a href="#teaching" class="nav-toggle role-card" data-target="teaching">
+      <a href="/teacher-map.html" class="role-card">
         <span class="rc-num" aria-hidden="true">贰</span>
         <svg class="ico role-ico" aria-hidden="true"><use href="#i-teacher"/></svg>
-        <div class="role-title">老师</div>
-        <p class="role-hook">想找教学工具<br>提升课堂效率</p>
+        <div class="role-title">教师成长地图</div>
+        <p class="role-hook">看看教学难点<br>制定成长计划</p>
         <span class="role-meta">进入 →</span>
       </a>
       <a href="#contact" class="nav-toggle role-card" data-target="contact">
         <span class="rc-num" aria-hidden="true">叁</span>
         <svg class="ico role-ico" aria-hidden="true"><use href="#i-peer"/></svg>
-        <div class="role-title">同行</div>
+        <div class="role-title">同行交流</div>
         <p class="role-hook">想交流合作<br>聊聊行业与教研</p>
         <span class="role-meta">进入 →</span>
       </a>
@@ -862,7 +982,7 @@
       </div>
       <div class="shixun-cta-row">
         <button class="shixun-btn-primary" onclick="toggleShixunDetail(this)">查看课程详情 ↓</button>
-        <a href="https://u.wechat.com/MO3D4Z7qP9r7f8ZbJ7X7Zb8" target="_blank" class="shixun-btn-outline">加微信咨询</a>
+        <a href="#contact" data-target="contact" class="nav-toggle shixun-btn-outline">加微信咨询</a>
       </div>
     </div>
     <div class="shixun-feature-right">
@@ -970,7 +1090,7 @@
 
     <div class="shixun-bottom-cta">
       <p>想了解具体课表和开班时间，加微信详聊 👉 yxwq0909</p>
-      <a href="https://u.wechat.com/MO3D4Z7qP9r7f8ZbJ7X7Zb8" target="_blank" class="shixun-btn-primary">加微信咨询报名</a>
+      <a href="#contact" data-target="contact" class="nav-toggle shixun-btn-primary">加微信咨询报名</a>
     </div>
   </div>
 </div>
@@ -3842,54 +3962,23 @@ AI 是训练工具，不是老师替身<br>
 </section>
 
 <!-- ===== Contact ===== -->
-<section id="contact" class="bg-paper-2 py-24 border-y border-line collapsible">
-  <div class="max-w-3xl mx-auto px-6 fade-in">
-    <h2 class="section-title">加我微信</h2>
-
-    <!-- 手机端：一键复制微信号（优先展示） -->
-    <div class="contact-mobile-cta" style="display:none;">
-      <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;text-align:center;margin-bottom:20px;">
-        <p style="font-size:13px;color:var(--gray-soft);margin-bottom:8px;letter-spacing:.08em;">微信号</p>
-        <p style="font-size:28px;font-weight:700;letter-spacing:.06em;color:var(--ink);font-family:'Inter',sans-serif;margin:0 0 16px;">yxwq0909</p>
-        <button onclick="copyWx()" style="display:inline-flex;align-items:center;gap:8px;background:var(--seal);color:#fff;border:none;border-radius:8px;padding:14px 32px;font-size:16px;font-weight:600;cursor:pointer;letter-spacing:.05em;transition:transform .15s;" ontouchstart="this.style.transform='scale(0.96)'" ontouchend="this.style.transform='scale(1)'">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          一键复制微信号
-        </button>
-        <p style="font-size:12px;color:var(--gray-soft);margin-top:12px;">复制后打开微信搜索添加</p>
-      </div>
-      <p style="font-size:13px;color:var(--gray-soft);text-align:center;line-height:1.8;">
-        加微信时，建议注明：<br>① 你是老师 / 校长 / 家长<br>② 想了解哪个项目
-      </p>
-    </div>
-
-    <!-- 桌面端：二维码 + 微信号（原有布局） -->
-    <div class="contact-desktop-layout">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <div class="aspect-square max-w-xs mx-auto bg-white p-3 border border-line">
-            <img src="assets/wechat-qr.webp" alt="微信二维码" class="w-full h-full object-contain" loading="lazy">
-          </div>
-          <p class="text-xs text-gray-soft text-center mt-3">扫码加微信</p>
-        </div>
-        <div>
-          <p class="text-2xl font-bold font-inter tracking-wider">yxwq0909</p>
-          <button onclick="copyWx()" style="display:inline-flex;align-items:center;gap:6px;background:var(--seal);color:#fff;border:none;border-radius:6px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;margin-top:12px;transition:opacity .2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            复制微信号
-          </button>
-          <p class="mt-5 text-gray-soft text-sm leading-relaxed">
-            加微信时，建议注明：<br>
-            ① 你是老师 / 校长 / 家长<br>
-            ② 想了解哪个项目<br><br>
-            方便我更快回到你的问题。
-          </p>
-        </div>
-      </div>
+<section id="contact" class="bg-paper-2 border-y border-line collapsible" aria-labelledby="wx-heading">
+<div class="wx-sheet">
+  <p class="wx-kicker">萝卜干围棋教育</p>
+  <h2 id="wx-heading">添加老师微信</h2>
+  <p class="wx-lead" id="wx-lead">咨询试听、教学与合作</p>
+  <div class="wx-body">
+    <div class="wx-qr-wrap"><img id="wx-qr" data-src="/assets/wechat-qr.webp" width="888" height="1131" alt="萝卜干学围棋的微信二维码" decoding="async"></div>
+    <div class="wx-action">
+      <p id="wx-instructions">用微信扫一扫上方二维码，或复制微信号添加。</p>
+      <div class="wx-line"><label for="wx-id">微信号</label><input id="wx-id" readonly value="yxwq0909" autocomplete="off" spellcheck="false" aria-describedby="wx-status"></div>
+      <button id="wx-copy" type="button">复制微信号</button>
+      <p id="wx-status" role="status" aria-live="polite">也可以长按微信号，手动复制。</p>
     </div>
   </div>
+  <p class="wx-note">添加时请备注你的身份和想了解的内容。</p>
+</div>
 </section>
-
-
 
 <!-- ===== Footer ===== -->
 <footer class="bg-paper py-12">
@@ -3897,7 +3986,7 @@ AI 是训练工具，不是老师替身<br>
     <div class="footer-cta">
       <img src="assets/wechat-qr.webp" alt="微信二维码" width="104" height="104" loading="lazy" class="footer-qr">
       <p class="footer-cta-title">扫码加微信 · 约一次试听</p>
-      <p class="footer-cta-sub">不方便扫码？<a href="https://u.wechat.com/MO3D4Z7qP9r7f8ZbJ7X7Zb8" target="_blank" rel="noopener" class="footer-cta-link">点这里也能加我</a></p>
+      <p class="footer-cta-sub">不方便扫码？<a href="#contact" data-target="contact" class="footer-cta-link nav-toggle">复制微信号</a></p>
     </div>
     <div class="w-full flex flex-col md:flex-row items-center justify-between gap-4 border-t border-line pt-6">
       <div class="flex items-center gap-3">
