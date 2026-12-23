@@ -469,7 +469,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
 input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
 }
-</style></head>
+</style><link rel="stylesheet" href="/assets/css/reading.css?v=1">
+<script defer src="/assets/js/trial.js?v=1"></script>
+</head>
 <body>
 
 <div id="progress-bar"></div>
@@ -484,7 +486,7 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
     <nav class="top-nav">
       <a href="/#tools" class="hide-sm">全部学习</a>
       <a href="/#parent-roadmap" class="hide-sm">家长专区</a>
-      <a href="/#contact" class="cta">联系老师</a>
+      <a href="/#contact" data-trial class="cta">约试听</a>
     </nav>
   </div>
 </header>
@@ -940,23 +942,19 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
 
 </section>
 
-<!-- ============ 尾卡 ============ -->
-<section class="fade-up" style="padding:48px 0 60px">
-  <div style="text-align:center">
-    <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:12px">END · 祝所有同学本次集训都能获得满意的进步</div>
-    <h2 style="font-size:28px;margin:0 0 10px">棋力学力双丰收</h2>
-    <p style="font-size:15px;color:var(--gray);margin:0 0 24px">专注棋道 · 突破自我 · 思维迁移 · 触类旁通</p>
-    <a href="/#contact" class="btn primary">联系老师 · 加入段位班</a>
-  </div>
-</section>
-
+<aside class="lb-trial" aria-label="加微信约试听">
+  <div class="lb-label">萝卜干围棋教育</div>
+  <strong class="lb-title">段位阶段，下一步怎么练？</strong>
+  <div class="lb-description">可以带上一盘最近的棋，和老师聊聊读秒、计算或复盘中遇到的困难。</div>
+  <a href="/#contact" data-trial>加微信约试听 →</a><span class="lb-detail">试听时间由双方在微信确认</span>
+</aside>
 </main>
 
 <footer class="site-footer">
   <div class="links">
     <a href="/#tools">全部学习</a>
     <a href="/#parent-roadmap">家长专区</a>
-    <a href="/#contact">联系老师</a>
+    <a href="/#contact" data-trial>联系老师</a>
     <a href="/">返回首页</a>
   </div>
   <div>萝卜干围棋教育 · 专注围棋教育多年</div>
@@ -1035,5 +1033,27 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
   });
 </script>
 
+<dialog id="lb-dialog" aria-labelledby="wx-heading"><button type="button" autofocus id="lb-close" aria-label="关闭并继续阅读">关闭</button><div class="wx-sheet">
+  <p class="wx-kicker">萝卜干围棋教育</p>
+  <h2 id="wx-heading">加微信约试听</h2>
+  <p class="wx-lead" id="wx-lead">复制微信号，在微信里添加老师。</p>
+  <div class="wx-body">
+    <div class="wx-qr-wrap"><img id="wx-qr" data-src="/assets/wechat-qr.webp" width="888" height="1131" alt="萝卜干学围棋的微信二维码" decoding="async"></div>
+    <div class="wx-action">
+      <p id="wx-instructions">用微信扫一扫上方二维码，或复制微信号添加。</p>
+      <div class="wx-line"><label for="wx-id">微信号</label><input id="wx-id" readonly value="yxwq0909" autocomplete="off" spellcheck="false" aria-describedby="wx-status"></div>
+      <button id="wx-copy" type="button">复制微信号</button>
+      <p id="wx-status" role="status" aria-live="polite">也可以长按微信号，手动复制。</p>
+    </div>
+  </div>
+  <div class="lb-example">
+  <div>加好友后，可以这样问</div>
+  <p id="lb-text" tabindex="0">老师您好，想咨询段位阶段的学习安排，约一节试听课。请问怎么安排？</p>
+  <button id="lb-copy" type="button">复制这段话</button>
+  <span role="status" id="lb-info"></span>
+</div>
+<p class="wx-note">请在微信里发送消息，时间以老师回复为准。</p>
+</div>
+</dialog>
 </body>
 </html>

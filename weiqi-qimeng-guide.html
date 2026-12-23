@@ -224,16 +224,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{padding-bottom:env(safe-area-inset-bottom,0px)}
 input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
 }
-</style></head>
-<body>
+</style><link rel="stylesheet" href="/assets/css/reading.css?v=1">
+<script defer src="/assets/js/trial.js?v=1"></script>
+</head>
+<body class="lb-guide">
 
 <!-- ===== Header ===== -->
 <header class="site-header">
   <div class="header-inner">
     <a href="index.html" class="logo-group">
-      <span class="logo-dot">萝</span>
-      <span class="logo-text">萝卜干围棋</span>
+      <img src="/assets/logo.webp" width="33" height="33" alt="">
+      <span class="logo-text">萝卜干围棋教育</span>
     </a>
+    <a href="/#contact" data-trial>约试听</a>
     <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="菜单">☰</button>
     <nav class="nav-links">
       <a href="#intro" class="nav-link">引言</a>
@@ -249,14 +252,14 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
 <!-- ===== Hero ===== -->
 <section class="hero">
   <div class="hero-badge">启蒙指南 · QIMENG GUIDE</div>
-  <h1>围棋启蒙，<span>先保兴趣</span>，再谈技术</h1>
+  <h1><span class="lb-first">围棋启蒙</span> <span>先保兴趣</span>，再谈技术</h1>
   <p class="subtitle">给每一位陪伴孩子学棋的家长——从什么时候开始、学什么、怎么陪、遇到困惑怎么办，这里有一份可以温和照做的参考。</p>
 </section>
 
 <!-- ===== 1. 开篇引言 ===== -->
 <section class="section" id="intro">
   <div class="section-label">壹 · 核心理念</div>
-  <h2 class="section-title">启蒙先保兴趣，先完成再完成好</h2>
+  <h2 class="section-title">先保兴趣，再求进步</h2>
   <div class="section-rule"></div>
   <div class="intro-card">
     <span class="quote-mark">"</span>
@@ -501,9 +504,16 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
     </div>
   </div>
 </section>
+<aside class="lb-trial" aria-label="加微信约试听">
+  <div class="lb-label">萝卜干围棋教育</div>
+  <strong class="lb-title">第一次学棋，先试一节课</strong>
+  <div class="lb-description">孩子喜欢吃子，还是喜欢围地？告诉老师孩子接触过哪些玩法，一起选个起点。</div>
+  <a href="/#contact" data-trial>加微信约试听 →</a><span class="lb-detail">试听时间由双方在微信确认</span>
+</aside>
 <section class="related-reading" style="max-width:780px;margin:48px auto;padding:0 24px;border-top:1px solid var(--line,#e6e0d5);padding-top:32px;">
   <h3 style="font-size:18px;font-weight:600;color:var(--ink,#1a1a1a);margin-bottom:16px;letter-spacing:.02em;">相关阅读</h3>
   <ul style="list-style:none;padding:0;margin:0;">
+        <li><a href="/parents/duanwei-growth-guide.html">段位成长指南 · 进阶陪练</a></li>
         <li><a href="buju-jiaoxue.html">布局教学法 · 四阶段教师培训</a></li>
         <li><a href="thinking-toolbox.html">思维训练室 · 30个决策模型</a></li>
         <li><a href="fupan-guide.html">围棋复盘指南 · 三阶段五步法</a></li>
@@ -571,5 +581,27 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
 })();
 </script>
 
+<dialog id="lb-dialog" aria-labelledby="wx-heading"><button type="button" autofocus id="lb-close" aria-label="关闭并继续阅读">关闭</button><div class="wx-sheet">
+  <p class="wx-kicker">萝卜干围棋教育</p>
+  <h2 id="wx-heading">加微信约试听</h2>
+  <p class="wx-lead" id="wx-lead">复制微信号，在微信里添加老师。</p>
+  <div class="wx-body">
+    <div class="wx-qr-wrap"><img id="wx-qr" data-src="/assets/wechat-qr.webp" width="888" height="1131" alt="萝卜干学围棋的微信二维码" decoding="async"></div>
+    <div class="wx-action">
+      <p id="wx-instructions">用微信扫一扫上方二维码，或复制微信号添加。</p>
+      <div class="wx-line"><label for="wx-id">微信号</label><input id="wx-id" readonly value="yxwq0909" autocomplete="off" spellcheck="false" aria-describedby="wx-status"></div>
+      <button id="wx-copy" type="button">复制微信号</button>
+      <p id="wx-status" role="status" aria-live="polite">也可以长按微信号，手动复制。</p>
+    </div>
+  </div>
+  <div class="lb-example">
+  <div>加好友后，可以这样问</div>
+  <p id="lb-text" tabindex="0">老师您好，读了启蒙手册，想给孩子约一次围棋启蒙试听。请问有哪些时间？</p>
+  <button id="lb-copy" type="button">复制这段话</button>
+  <span role="status" id="lb-info"></span>
+</div>
+<p class="wx-note">请在微信里发送消息，时间以老师回复为准。</p>
+</div>
+</dialog>
 </body>
 </html>

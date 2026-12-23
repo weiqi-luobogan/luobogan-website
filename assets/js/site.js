@@ -686,7 +686,9 @@ function hideParentGuide(){
     if(location.hash==='#'+id && prev.lbPanel===id) return;
     const fromPanel=Boolean(panelFromHash()||prev.lbPanel);
     const entry={lbPanel:id,lbPushed:fromPanel?!!prev.lbPushed:true};
-    if(fromPanel) history.replaceState(entry,'','#'+id);
+    if(id==='contact'&&panelFromHash()==='parent-roadmap'){
+      history.pushState({lbPanel:id,lbPushed:true,fromGuide:true},'','#contact');
+    }else if(fromPanel) history.replaceState(entry,'','#'+id);
     else history.pushState(entry,'','#'+id);
   }
   window.addEventListener('popstate',function(){
@@ -716,7 +718,7 @@ function hideParentGuide(){
         target.classList.add('open');
         document.body.classList.add('body-lock');
         // 恢复上次滚动位置（首次打开则为 0）
-        var saved = _scrollPositions[id] || 0;
+        var saved = id==='contact' ? 0 : (_scrollPositions[id] || 0);
         setTimeout(() => { target.scrollTop = saved; }, 30);
       } else {
         // 非折叠段（hero/showcase/mission/contact）走滚动
@@ -2351,6 +2353,7 @@ window.__luoboDialog = (function(){
     cta.textContent=i===1?'加微信聊教学':'加微信约试听';
     const header=document.querySelector('#hero');
     header.setAttribute('data-role-view',role);
+    header.querySelectorAll('[data-pick]').forEach(el=>el.hidden=el.dataset.pick!==role);
     try{sessionStorage.setItem(roleKey,role)}catch{}
   }
   let chosen=0;
@@ -2375,6 +2378,13 @@ window.__luoboDialog = (function(){
     if(!wx.classList.contains('open'))return;
     document.getElementById('wx-lead').textContent=['咨询试听、围棋启蒙与家长陪伴','咨询教师培训、教学交流与合作','咨询试听、练棋与学习安排'][Math.max(0,tabs.findIndex(el=>el.getAttribute('aria-selected')==='true'))];
     info.textContent=isWX?'长按图片，识别二维码。':matchMedia('(max-width:900px)').matches?'复制微信号，打开微信搜索添加。':'用微信扫一扫，或复制微信号添加。';
+    const role=history.state?.fromGuide?'parent':document.querySelector('#hero').dataset.roleView;
+    if(history.state?.fromGuide)document.querySelector('#wx-lead').textContent='咨询试听与学棋阶段';
+    const heading=document.querySelector('#wx-heading');
+    heading.textContent=history.state?.fromGuide?'加微信约试听':'添加老师微信';
+    const message=document.querySelector('#lb-text');
+    if(message)message.textContent=role==='teacher'?'老师您好，我想交流围棋教学，了解一下师训安排。':role==='student'?'老师您好，我想了解围棋课，能约一次试听吗？':'老师您好，想给孩子约一节围棋试听课。请问怎么安排时间？';
+    const msg=document.querySelector('#lb-info');if(msg)msg.textContent='';
     status.textContent=shortHelp;
     copy.textContent='复制微信号';
     if(!qr.hasAttribute('src'))qr.src=qr.dataset.src;
@@ -2404,4 +2414,23 @@ window.__luoboDialog = (function(){
     }
     status.scrollIntoView({block:'nearest'});
   });
+})();
+
+;
+(function(){
+ const sample=document.querySelector('#lb-text'),btn=document.querySelector('#lb-copy'),msg=document.querySelector('#lb-info');
+ if(!sample||!btn)return;
+ btn.addEventListener('click',async()=>{
+   let ok=false;
+   try{await navigator.clipboard.writeText(sample.textContent);ok=true}catch{}
+   if(!ok){
+    const range=document.createRange();
+    range.selectNodeContents(sample);
+    const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+    try{ok=document.execCommand('copy')===true}catch{}
+    if(ok)sel.removeAllRanges();
+   }
+   msg.textContent=ok?'已复制，请在微信里粘贴发送。':'请长按上面的文字，手动复制。';
+   msg.scrollIntoView({block:'nearest'});
+ });
 })();

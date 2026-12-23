@@ -62,7 +62,7 @@ if(window.matchMedia('(min-width:901px)').matches&&!/MicroMessenger/i.test(navig
   <!-- P2: 禁用 JS 时隐藏 splash 遮罩，避免用户被永久卡在开启页 -->
   <noscript><style>#ink-landing-mask{display:none !important}</style></noscript>
   <!-- P0-3: crypto-js/xlsx 改为按需动态加载（本地 /assets/vendor/），首屏不再阻塞 -->
-<script defer src="/assets/js/site.js?v=wx-3"></script>
+<script defer src="/assets/js/site.js?v=read-1"></script>
 
 <!-- ===== LUOBO-SEO-META-V1 START ===== -->
 <meta property="og:image:alt" content="萝卜干围棋教育 · 家校共育四书">
@@ -335,6 +335,60 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
 #daily-ritual-panel:not(.show){position:fixed;top:0;right:0;bottom:0;transform:translateX(105%);visibility:hidden;transition:transform .34s cubic-bezier(.22,.61,.36,1),visibility 0s .34s}
 #dr-toast:not(.show){position:fixed;opacity:0;pointer-events:none}
 </style>
+<style>
+body>header.sticky a[href="#hero"] span{font:700 17px/1.4 "Songti SC",serif;color:#1d4b42;letter-spacing:.05em}
+body>header.sticky a[href="#hero"]{gap:8px}
+#hero .hero-h1{color:#183f36;letter-spacing:.07em;font-size:clamp(26px,3.1vw,40px);line-height:1.35;margin:10px auto 18px}
+#hero .start-eyebrow{letter-spacing:.16em}
+#hero .start-cta a.hero-cta-btn,#wx-copy{background:#9b3827;color:#fff}
+#hero .pick-rail{position:relative;display:flex;align-items:center;text-align:left;gap:12px;margin:20px auto 0;border-top:1px solid #29493933;padding-top:14px}
+#hero .pick-rail svg{width:76px;height:auto;flex:none;filter:drop-shadow(0 5px 4px #53341722)}
+#hero .pick-rail a{display:flex;flex-direction:column;gap:3px;color:#1e3b32;font:500 14px/1.55 "PingFang SC","Microsoft Yahei",sans-serif;text-decoration:none;letter-spacing:0}
+#hero .pick-rail a[hidden]{display:none!important}
+#hero .pick-rail a:after{content:"";position:absolute;inset:0}
+#hero .pick-rail small{color:#863b27;font:600 12px/1.5 sans-serif;letter-spacing:.15em}
+#hero .pick-rail strong{font:700 18px/1.55 "Songti SC","SimSun",serif}
+#hero .pick-rail span{color:#24544a}
+#hero .pick-rail a:hover span{text-decoration:underline;text-underline-offset:4px}
+#hero .start-cta a:hover,#wx-copy:hover{filter:brightness(.93)}
+.lb-index-label{display:none}
+#parent-roadmap .lb-next{max-width:700px;margin:26px auto 4px;text-align:center}
+#parent-roadmap .lb-next a{display:inline-flex;align-items:center;justify-content:center;color:#1b5448;min-height:46px;font-weight:600;padding:10px 15px}
+#parent-roadmap .lb-next a:last-of-type{background:#993522;color:white;border-radius:10px}
+#parent-roadmap .lb-next p{font-size:14px;margin:10px;color:#645b4e}
+#parent-roadmap .lb-next.top{margin:0 auto 22px}
+@media(min-width:901px){
+ #hero .pick-rail{max-width:430px;justify-content:center;gap:20px}
+ #hero .pick-rail svg{width:84px}
+}
+@media(min-width:901px) and (max-height:760px){
+ #hero .pick-rail{margin-top:12px;padding-top:8px}
+ #hero .hero-h1{font-size:30px;margin-bottom:12px}
+ #hero .pick-rail svg{width:65px}
+ #hero .pick-rail small{display:none}
+}
+@media(max-width:900px){
+ #hero .hero-h1{font-size:clamp(24px,7vw,32px)!important;line-height:1.35!important;letter-spacing:.045em}
+ #hero .pick-rail{background:#fffbf1e8;border:1px solid #e4d6ba;border-radius:14px;padding:12px 8px;gap:9px;margin-top:18px}
+ #hero .pick-rail svg{width:clamp(66px,21vw,90px)}
+ #hero .pick-rail strong{font-size:clamp(15px,4.4vw,19px)}
+ #hero .pick-rail span{font-size:clamp(13px,3.7vw,15px)}
+ #hero .pick-rail a{gap:3px}
+ .lb-index-label{display:flex;align-items:center;justify-content:space-between;max-width:520px;margin:8px auto 14px;color:#193f36;font:700 21px/1.5 "Songti SC",serif}
+ .lb-index-label small{font:500 13px/1.55 sans-serif;color:#705946}
+ #showcase .showcase-dots{justify-content:space-between}
+ #showcase .showcase-dot.active{color:#91351f}
+ #maxims-marquee{display:none}
+ #hero .paper-view{height:86%}
+ #hero{background:linear-gradient(173deg,#fffdf7 5%,#f7f0e0 48%,#e5eddf 98%)}
+}
+@media(max-width:356px){#hero .pick-rail{padding:10px 6px;gap:5px}#hero .pick-rail svg{width:60px}}
+.lb-example{border-top:1px solid #dcd0ba;padding:14px 6px 6px;max-width:540px;margin:12px auto 0;color:#224a3d;text-align:left;font:600 15px/1.65 "PingFang SC","Microsoft Yahei",sans-serif}
+.lb-example #lb-text{display:block;margin:7px 0;color:#473d32;font:400 15px/1.7 "PingFang SC","Microsoft Yahei",sans-serif;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;letter-spacing:0}
+.lb-example button{min-height:44px;padding:7px 15px;background:#fffaf2;border:1px solid #aa9c81;color:#214d42;border-radius:9px;font:600 14px/1.5 sans-serif;cursor:pointer}
+.lb-example span{display:block;color:#1b5448;font-size:14px;margin:4px 0}
+.wx-sheet .wx-note{font:400 14px/1.65 sans-serif;color:#625345;margin:4px auto 12px}
+</style>
 </head>
 <body>
 <!-- 第一期 #1:颗粒覆层(高频 feTurbulence,multiply 混合,消除数字产品塑料感)
@@ -369,8 +423,8 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
 <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-line">
   <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
     <a href="#hero" class="flex items-center gap-3">
-      <img src="assets/logo.webp" width="36" height="36" alt="萝卜干" class="h-9 w-9 object-contain">
-      <span class="font-bold tracking-wider">萝卜干</span>
+      <img src="assets/logo.webp" width="36" height="36" alt="" class="h-9 w-9 object-contain">
+      <span class="font-bold tracking-wider">萝卜干围棋教育</span>
     </a>
     <nav class="hidden md:flex items-center gap-5 text-sm">
       <a href="/xxyd/" class="nav-link" style="color:var(--seal);font-weight:600">学习园地 <span style="font-size:10px;background:var(--seal);color:#fff;padding:1px 6px;border-radius:8px;margin-left:2px;letter-spacing:.05em">教师课</span></a>
@@ -414,8 +468,8 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
 <path d="M49 49q7 -2 11 3 3 -7 10 -7M74 37q4 0 7 3 2 -4 8 -5" stroke="#6a715a" stroke-linecap="round" opacity=".65" fill="none"/>
 </svg>
 <div class="start-inner">
-    <div class="start-eyebrow"><i></i> 萝卜干围棋教育</div>
-    <h1 class="hero-h1">让围棋，成为每个普通孩子<br>都能享受的智力教育</h1>
+    <div class="start-eyebrow"><i></i> 陪伴孩子学围棋</div>
+    <h1 class="hero-h1">在棋盘上发现乐趣<br>在每一步学会思考</h1>
     <div class="start-switch" role="tablist" aria-label="选择身份">
       <button id="choose-parent" role="tab" aria-controls="path-parent" aria-selected="true"><svg aria-hidden="true"><use href="#i-parent"/></svg>家长</button>
       <button id="choose-teacher" role="tab" aria-controls="path-teacher" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-teacher"/></svg>老师</button>
@@ -440,6 +494,26 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
       <div class="path-pair"><a href="/sgf-viewer.html">打开棋谱</a><a href="/thinking-toolbox.html">思维训练</a></div>
     </div>
     <div class="start-cta"><a href="#contact" class="hero-cta-btn nav-toggle" data-target="contact">加微信约试听</a><a class="nav-toggle" data-target="projects" href="#projects">课程与师训</a></div>
+<div class="pick-rail">
+      <svg aria-hidden="true" viewBox="0 0 96 92" width="96" height="92">
+        <defs>
+          <linearGradient id="wood" x2="1" y2="1"><stop stop-color="#f5dfaf"/><stop offset="1" stop-color="#d49f61"/></linearGradient>
+          <radialGradient id="stone" cx=".28" cy=".18" r=".8"><stop stop-color="#637168"/><stop offset="1" stop-color="#152620"/></radialGradient>
+          <radialGradient id="shell" cx=".34" cy=".27" r=".73"><stop stop-color="white"/><stop offset=".8" stop-color="#fffcf0"/><stop offset="1" stop-color="#d4c6ac"/></radialGradient>
+        </defs>
+        <g transform="rotate(-8 47 46)">
+          <rect x="10" y="11" width="76" height="76" rx="6" fill="#825325"/>
+          <rect x="10" y="7" width="76" height="76" rx="6" fill="url(#wood)"/>
+          <path d="M18 15H78V75H18Z M18 30H78M18 45H78M18 60H78M33 15V75M48 15V75M63 15V75" fill="none" stroke="#755933" stroke-width=".9"/>
+          <g fill="url(#shell)"><circle cx="33" cy="45" r="7.3"/><circle cx="48" cy="60" r="7.3"/><circle cx="63" cy="30" r="7.3"/></g>
+          <g fill="url(#stone)"><circle cx="33" cy="30" r="7.2"/><circle cx="48" cy="45" r="7.2"/><circle cx="63" cy="45" r="7.2"/></g>
+          <circle cx="48" cy="45" r="3" fill="none" stroke="#fbc38c" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <a href="/weiqi-qimeng-guide.html#parent" data-pick="parent"><small>家长共读</small><strong>不懂围棋，也能陪孩子练吗？</strong><span>读一读启蒙期的陪伴方法 →</span></a>
+      <a href="/buju-jiaoxue.html" data-pick="teacher" hidden><small>教研选读</small><strong>从吃子到布局，怎么教？</strong><span>看四个阶段的课堂示例 →</span></a>
+      <a href="/fupan-guide.html#chapter2" data-pick="student" hidden><small>练棋方法</small><strong>下完一盘，先复盘哪一步？</strong><span>试试三阶段复盘法 →</span></a>
+    </div>
   </div>
   <!-- 第一期 #4:竖排点睛(桌面 ≥901px 专属,移动端隐藏避免挤压;两列 vertical-rl 从右到左:棋以载道/教以成人) -->
   <div class="hero-vertical-type" aria-hidden="true">
@@ -463,7 +537,7 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
     </g>
   </svg>
   <div class="max-w-5xl mx-auto px-6 fade-in">
-    <div class="showcase-container">
+    <div class="lb-index-label">教研与新作<small>教师课表 · 图书</small></div><div class="showcase-container">
       <div class="showcase-frame">
         
 <div class="showcase-slide active" data-idx="0">
@@ -560,7 +634,7 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
   </div>
 </div>
       </div>
-      <div class="showcase-caption" id="showcase-caption" aria-live="polite">2026 下半年 · 分享课表</div>
+      <div class="showcase-caption" id="showcase-caption" aria-live="polite">2026 下半年 · 教师分享课表</div>
       <div class="showcase-dots" role="group" aria-label="切换展示内容">
         <button class="showcase-dot active" data-idx="0" aria-label="课表"></button>
         <button class="showcase-dot" data-idx="1" aria-label="最新产物"></button>
@@ -577,8 +651,8 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
   <div class="max-w-5xl mx-auto px-6 fade-in">
     <div class="dir-head">
       <div class="dir-eyebrow">LUO BO GAN · INDEX</div>
-      <h2 class="dir-title">选一个入口，往里逛</h2>
-      <p class="dir-sub">六块内容，覆盖课程 · 理念 · 文化 · 工具 · 家长 · 教研</p>
+      <h2 class="dir-title">按主题找内容</h2>
+      <p class="dir-sub">从孩子学棋到老师备课，按需要选择。</p>
     </div>
     <div class="dir-grid">
       <a href="#projects" class="nav-toggle dir-card" data-target="projects">
@@ -3145,6 +3219,7 @@ AI 是训练工具，不是老师替身<br>
       写给<span class="hl">刚给孩子选围棋的家长</span>——不懂棋没关系，先看清整条路。从启蒙级位到业余段位，一般要走 <strong>4-8 年</strong>。每个阶段孩子在学什么、您可以做什么、可能踩到哪些坑，一次讲清楚。
     </p>
 
+    <div class="lb-next top"><a href="/weiqi-qimeng-guide.html">启蒙期怎么陪练 →</a><a href="/parents/duanwei-growth-guide.html">段位期怎么练 →</a></div>
     <div class="pr-hero">
       围棋是一颗<em>需要慢慢发芽的种子</em>。有的孩子像春笋一样蹿得快，有的像梅花一样静静等待，最终都会长成属于自己的样子。
       <span class="pr-hero-caveat">下面的年龄、周期、费用都是常见参考，不是标准答案。每个孩子的节奏都不一样，路线图只是地图，不是时刻表。</span>
@@ -3480,6 +3555,10 @@ AI 是训练工具，不是老师替身<br>
       </p>
     </div>
 
+    <div class="lb-next">
+      <a href="/weiqi-qimeng-guide.html#faq">看看启蒙常见问题</a><a href="#contact" data-target="contact" class="nav-toggle">加微信约试听</a>
+      <p>告诉老师孩子学到了哪一步，再商量试听时间。</p>
+    </div>
   </div>
 </section>
 <!-- ===== 家长学习路线图 END ===== -->
@@ -3979,7 +4058,13 @@ AI 是训练工具，不是老师替身<br>
       <p id="wx-status" role="status" aria-live="polite">也可以长按微信号，手动复制。</p>
     </div>
   </div>
-  <p class="wx-note">添加时请备注你的身份和想了解的内容。</p>
+  <div class="lb-example">
+  <div>加好友后，可以这样问</div>
+  <p id="lb-text" tabindex="0">老师您好，想给孩子约一节围棋试听课。请问怎么安排时间？</p>
+  <button id="lb-copy" type="button">复制这段话</button>
+  <span role="status" id="lb-info"></span>
+</div>
+<p class="wx-note">请在微信里发送消息，时间以老师回复为准。</p>
 </div>
 </section>
 

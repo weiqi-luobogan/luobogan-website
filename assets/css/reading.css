@@ -1,0 +1,77 @@
+html.lb-reading,html.lb-reading body{overflow:hidden!important;overscroll-behavior:none}
+#lb-dialog:not([open]){display:none!important}
+#lb-dialog{position:fixed;inset:0;box-sizing:border-box;margin:auto;width:min(96vw,690px);height:auto;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;color:#24382c;background:#faf6ed;border:none;border-radius:19px;padding:0 16px max(8px,env(safe-area-inset-bottom));box-shadow:0 20px 80px #11251844;letter-spacing:0;text-align:center}
+#lb-dialog::backdrop{background:#102c27a6}
+#lb-dialog *,.lb-trial *{box-sizing:border-box}
+#lb-dialog p{margin:0;letter-spacing:0;text-align:inherit}
+#lb-dialog button{cursor:pointer}
+#lb-close{display:block;position:sticky;z-index:2;top:4px;background:#fdfaf3;margin:0 0 -30px auto;padding:0 10px;min-height:44px;border:1px solid #ddd2bf;border-radius:12px;font:600 14px/1.4 sans-serif;color:#853321}
+#lb-dialog .wx-sheet{padding-top:8px}
+#lb-dialog #wx-heading{font:700 24px/1.5 "Songti SC",serif;letter-spacing:.02em;color:#193f36;margin:4px auto}
+#lb-dialog .wx-qr-wrap[hidden]{display:none}
+#lb-dialog #wx-copy{border:0;background:#9b3827;color:white;font:600 16px/1.4 sans-serif;margin:0}
+#lb-dialog #wx-id{height:auto;box-shadow:none}
+#lb-dialog #wx-status{margin:7px auto 0;font:400 14px/1.5 sans-serif;color:#57483c}
+#lb-dialog .wx-qr-wrap{margin:auto}
+#lb-dialog #wx-qr{object-fit:contain;margin:auto;max-height:33vh;padding:0;border:none;border-radius:0}
+#lb-dialog .wx-body{margin:10px auto 6px}
+#lb-dialog .wx-note{font:400 14px/1.6 sans-serif;margin:6px 0}
+#lb-dialog #lb-text{margin:8px auto}
+.lb-trial{box-sizing:border-box;position:relative;max-width:770px;margin:32px auto;padding:26px clamp(18px,4vw,36px);background:linear-gradient(117deg,#ecf2e9,#fbf5e6);border:1px solid #d7d9c8;border-radius:16px;color:#183f36;font:400 16px/1.7 "PingFang SC","Microsoft Yahei",sans-serif;text-align:left;letter-spacing:0}
+.lb-trial .lb-label{font:600 13px/1.55 sans-serif;color:#893622;letter-spacing:.12em;display:flex;align-items:center;gap:10px}
+.lb-label:before{content:"";width:13px;height:13px;background:#1c3933;border-radius:50%;box-shadow:9px 2px 0 #fffdf7,10px 2px 0 #a79e84;margin-right:11px}
+.lb-trial .lb-title{display:block;font:700 clamp(21px,4.5vw,26px)/1.5 "Songti SC",serif;margin:10px 0 6px;color:#193f36}
+.lb-trial .lb-description{font:400 16px/1.75 sans-serif;color:#4e5348}
+.lb-trial a[data-trial],.site-header a[data-trial]{display:inline-flex;align-items:center;justify-content:center;min-height:46px;background:#993522;color:white!important;border-radius:10px;border:0;margin:16px 0 0;padding:10px 19px;font:600 16px/1.45 sans-serif;text-decoration:none;cursor:pointer;letter-spacing:0}
+.site-header a[data-trial]{font-size:14px;padding:8px 12px;margin:0;min-height:44px;white-space:nowrap}
+.site-header .logo-group img{width:33px;height:33px;margin:0}
+.lb-trial .lb-detail{display:inline-block;color:#63594a;font-size:14px;margin:10px 0 0 14px}
+a[data-trial]:focus-visible,#lb-dialog :focus-visible{outline:3px solid #4179a5;outline-offset:2px}
+@media(max-width:900px){
+ #lb-dialog .wx-body{display:block;max-width:410px;padding:4px 14px 12px}
+ #lb-dialog .wx-qr-wrap{max-width:min(64vw,200px,32vh)}
+ #lb-dialog .wx-lead{font-size:14px}
+ .lb-trial{width:calc(100% - 32px);margin:28px auto;padding:20px 16px}
+ .lb-trial a[data-trial]{width:100%}
+ .lb-trial .lb-detail{display:block;text-align:center;margin:10px 0 0}
+ .site-header .logo-group{gap:5px}
+ .site-header .logo-group+a[data-trial]{margin-left:auto;margin-right:6px}
+}
+@media(min-width:901px){.site-header .logo-group+a[data-trial]{order:3}}
+@media(max-width:355px){.site-header a[data-trial]{padding:7px 9px;font-size:13px}.site-header .logo-group img{width:26px;height:26px}.site-header .header-inner{padding-left:9px;padding-right:9px}}
+.wx-sheet{max-width:640px;margin:auto;text-align:center;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:#3b352b}
+.wx-kicker{font-size:13px;letter-spacing:.16em;color:#943421}
+#wx-heading{font:700 30px/1.5 "Songti SC","SimSun",serif;margin:3px 0}
+.wx-lead,.wx-note{color:#655d52;font-size:15px}
+.wx-body{border-radius:18px;background:white;border:1px solid #ddd3be;margin:22px auto 14px;display:flex;align-items:center;padding:24px;gap:26px;box-shadow:0 14px 28px -20px #46391d38}
+.wx-qr-wrap{flex:0 0 225px}
+#wx-qr{height:auto;width:100%;display:block;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+.wx-action{flex:1;min-width:0}
+#wx-instructions{color:#245246;font-weight:600;font-size:15px}
+.wx-line{display:flex;align-items:center;gap:6px;background:#f8f6ef;padding:10px 14px;border-radius:9px;margin:14px 0}
+.wx-line label{color:#675d50;font-size:14px;white-space:nowrap}
+#wx-id{min-width:0;width:100%;color:#243831;letter-spacing:.035em;text-align:center;font:700 22px/1.5 Arial;background:none;padding:0;border:0;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+#wx-copy{min-height:50px;width:100%;background:#1c5a49;border-radius:10px;color:white;font-weight:600;cursor:pointer}
+#wx-status{margin:9px auto 0;font-size:14px;color:#564936;min-height:24px}
+.lb-example{border-top:1px solid #dcd0ba;padding:14px 6px 6px;max-width:540px;margin:12px auto 0;color:#224a3d;text-align:left;font:600 15px/1.65 "PingFang SC","Microsoft Yahei",sans-serif}
+.lb-example #lb-text{display:block;margin:7px 0;color:#473d32;font:400 15px/1.7 "PingFang SC","Microsoft Yahei",sans-serif;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;letter-spacing:0}
+.lb-example button{min-height:44px;padding:7px 15px;background:#fffaf2;border:1px solid #aa9c81;color:#214d42;border-radius:9px;font:600 14px/1.5 sans-serif;cursor:pointer}
+.lb-example span{display:block;color:#1b5448;font-size:14px;margin:4px 0}
+.wx-sheet .wx-note{font:400 14px/1.65 sans-serif;color:#625345;margin:4px auto 12px}
+
+.related-reading a{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 0;color:#20564a!important;font:500 16px/1.55 sans-serif;border-bottom:1px solid #d6d5c7;text-decoration:none!important}
+.related-reading a:after{content:"→";margin-left:auto;padding-right:6px;color:#943725}
+.related-reading a:hover{text-decoration:underline!important;text-underline-offset:4px}
+.site-header .logo-text,.site-header .brand span{font:700 16px/1.5 "Songti SC",serif;letter-spacing:.025em;color:#1d4b42}
+#parent,#chapter2{scroll-margin-top:80px}
+#lb-dialog #lb-close{background:#fcfaf5f7;box-shadow:0 3px 9px #40342419}
+#lb-dialog #lb-close:focus-visible{outline-offset:-3px}
+#result .lb-trial{margin:18px auto 0;width:100%;padding:15px}
+@media(max-width:600px){
+ .site-header .logo-text,.site-header .brand span{font-size:14px}
+ .lb-guide .hero h1,.lb-guide .section-title{text-wrap:balance;line-height:1.5}
+ .lb-guide .hero h1{font-size:24px;color:#193f36}
+ .lb-guide h1 .lb-first{display:block;color:#193f36}
+ .lb-guide .mobile-menu-btn{min-height:44px;min-width:44px}
+ .lb-guide .section-title{color:#193f36}
+}

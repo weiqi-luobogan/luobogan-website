@@ -479,6 +479,8 @@
 }
   </script>
 
+<link rel="stylesheet" href="/assets/css/reading.css?v=1">
+<script defer src="/assets/js/trial.js?v=1"></script>
 </head>
 <body>
 
@@ -834,6 +836,12 @@
 </section>
 
 
+<aside class="lb-trial" aria-label="加微信约试听">
+  <div class="lb-label">萝卜干围棋教育</div>
+  <strong class="lb-title">带着一盘棋，学一次复盘</strong>
+  <div class="lb-description">挑一处你最想重下的地方，问问老师当时还有哪些选择。</div>
+  <a href="/#contact" data-trial>加微信约试听 →</a><span class="lb-detail">试听时间由双方在微信确认</span>
+</aside>
 <section class="related-reading" style="max-width:780px;margin:48px auto;padding:0 24px;border-top:1px solid var(--line,#e6e0d5);padding-top:32px;">
   <h3 style="font-size:18px;font-weight:600;color:var(--ink,#1a1a1a);margin-bottom:16px;letter-spacing:.02em;">相关阅读</h3>
   <ul style="list-style:none;padding:0;margin:0;">
@@ -864,5 +872,27 @@
   revealOnScroll();
 </script>
 
+<dialog id="lb-dialog" aria-labelledby="wx-heading"><button type="button" autofocus id="lb-close" aria-label="关闭并继续阅读">关闭</button><div class="wx-sheet">
+  <p class="wx-kicker">萝卜干围棋教育</p>
+  <h2 id="wx-heading">加微信约试听</h2>
+  <p class="wx-lead" id="wx-lead">复制微信号，在微信里添加老师。</p>
+  <div class="wx-body">
+    <div class="wx-qr-wrap"><img id="wx-qr" data-src="/assets/wechat-qr.webp" width="888" height="1131" alt="萝卜干学围棋的微信二维码" decoding="async"></div>
+    <div class="wx-action">
+      <p id="wx-instructions">用微信扫一扫上方二维码，或复制微信号添加。</p>
+      <div class="wx-line"><label for="wx-id">微信号</label><input id="wx-id" readonly value="yxwq0909" autocomplete="off" spellcheck="false" aria-describedby="wx-status"></div>
+      <button id="wx-copy" type="button">复制微信号</button>
+      <p id="wx-status" role="status" aria-live="polite">也可以长按微信号，手动复制。</p>
+    </div>
+  </div>
+  <div class="lb-example">
+  <div>加好友后，可以这样问</div>
+  <p id="lb-text" tabindex="0">老师您好，读了复盘指南，想约一节试听课，了解怎么复盘自己的棋。</p>
+  <button id="lb-copy" type="button">复制这段话</button>
+  <span role="status" id="lb-info"></span>
+</div>
+<p class="wx-note">请在微信里发送消息，时间以老师回复为准。</p>
+</div>
+</dialog>
 </body>
 </html>
