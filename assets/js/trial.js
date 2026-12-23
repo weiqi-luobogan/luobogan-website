@@ -1,9 +1,10 @@
 (function(){
   const wx=document.querySelector('#lb-dialog');
   if(!wx||typeof wx.showModal!=='function')return;
-  let origin;
+  let origin,readingY;
   function open(el){
     origin=el||origin;
+    readingY=window.scrollY;
     if(!wx.open)wx.showModal();
     document.documentElement.classList.add('lb-reading');
     wx.scrollTop=0;
@@ -14,6 +15,11 @@
     if(wx.open)wx.close();
     document.documentElement.classList.remove('lb-reading');
     if(origin&&origin.isConnected)origin.focus({preventScroll:true});
+    // 等浏览器完成历史条目的锚点定位，再恢复打开面板时的阅读位置。
+    const top=readingY;
+    requestAnimationFrame(()=>{
+      if(!wx.open&&Number.isFinite(top))window.scrollTo({left:0,top,behavior:'instant'});
+    });
   }
   function dismiss(){
     if(history.state?.lbTrial)history.back();else close();
