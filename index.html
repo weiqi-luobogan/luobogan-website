@@ -331,6 +331,9 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
 .wx-qr-wrap{max-width:183px}
 #contact.collapsible.open{padding-top:22px!important}
 }
+/* 异步面板样式到达之前保持抽屉和提示关闭，避免首次绘制时露出。 */
+#daily-ritual-panel:not(.show){position:fixed;top:0;right:0;bottom:0;transform:translateX(105%);visibility:hidden;transition:transform .34s cubic-bezier(.22,.61,.36,1),visibility 0s .34s}
+#dr-toast:not(.show){position:fixed;opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
