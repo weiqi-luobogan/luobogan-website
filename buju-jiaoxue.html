@@ -168,7 +168,7 @@ body::before {
   margin: 0 auto;
   line-height: 1.8;
 }
-.hero-download {
+.hero-practice {
   display:inline-flex; align-items:center; gap:8px;
   padding:10px 22px; border-radius:28px;
   background:var(--red); color:#fff;
@@ -176,8 +176,8 @@ body::before {
   transition:all .25s; margin-top:16px;
   text-decoration:none;
 }
-.hero-download:hover { background:var(--red-bright); transform:translateY(-1px); box-shadow:0 4px 14px rgba(168,54,42,.25); }
-.hero-download svg { flex-shrink:0; }
+.hero-practice:hover { background:var(--red-bright); transform:translateY(-1px); box-shadow:0 4px 14px rgba(168,54,42,.25); }
+.hero-practice svg { flex-shrink:0; }
 
 /* ===== Section ===== */
 .section {
@@ -981,18 +981,43 @@ body::before {
 }
   </script>
 
-</head>
+<style>
+.try{color:var(--red);font-weight:600;font-size:.92rem;text-decoration:none;display:grid;place-items:center;min-height:44px}
+:focus-visible{outline:3px solid #16619c;outline-offset:2px}
+html{scroll-padding-top:110px}
+.timeline-item,.flip-card{touch-action:manipulation}
+.section-nav a,.top-bar .back-link{color:#544b43}
+.top-bar .back-link{min-height:44px}
+@media(max-width:950px){
+.timeline-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:0}
+.timeline-item{min-width:0}.timeline-item:after{display:none}
+.timeline-wrapper{margin-bottom:22px}.timeline-header{height:100%;border-radius:10px}
+.timeline-header h3{font-size:.96rem}.timeline-hint{display:none}
+.timeline-header .timeline-num{margin-bottom:6px}
+.flip-card{height:240px}
+}
+@media(max-width:660px){
+.section-nav-inner{padding:0 4px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.section-nav a{text-align:center;font-size:clamp(12px,3.6vw,14px);padding:12px 0;letter-spacing:0;min-height:44px}
+.top-bar-inner{padding:0 16px}.stage-panel{padding:22px 14px}
+.section p,.stage-panel p,.flip-card-back p{font-size:1rem;line-height:1.84}
+.stage-panel li{font-size:1rem}.hero .subtitle{font-size:1rem}
+.hero{padding:133px 0 38px}.section{padding:38px 0}
+.flip-grid{grid-template-columns:1fr}.chain-node{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style></head>
 <body>
 
 <!-- Top Bar -->
 <div class="top-bar" id="topBar">
   <div class="top-bar-inner">
-    <a href="https://weiqiluobogan.com" class="back-link" target="_blank">
+    <a href="/" class="back-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       返回官网
     </a>
     <span class="page-title">围棋布局教学法 · 教师培训</span>
-    <span style="width:80px"></span>
+    <a class="try" href="buju-practice.html">棋盘练习 →</a>
   </div>
 </div>
 
@@ -1014,10 +1039,7 @@ body::before {
     <div class="hero-label">教师培训课件</div>
     <h1>围棋<span>布局</span>教学法</h1>
     <p class="subtitle">四阶段教学成长链条 —— 从启蒙兴趣到战略深化，帮助孩子将抽象的布局思维转化为可感知的具象模型</p>
-    <a href="assets/ppt/buju-core-thinking.pptx" download class="hero-download" title="下载PPT课件">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      下载配套PPT课件
-    </a>
+    <a href="buju-practice.html" class="hero-practice">进入棋盘练习　·　3 题 →</a>
   </div>
 </header>
 
@@ -1215,7 +1237,7 @@ body::before {
             <div class="method-card">
               <div class="mc-icon">🚪</div>
               <h5>挂角 = 上门敲门</h5>
-              <p>小飞挂、一间高挂——打入对方的角地，争夺控制权。</p>
+              <p>小飞挂、一间高挂——靠近对方的角子，争夺角边的发展空间。</p>
             </div>
           </div>
 
@@ -1641,13 +1663,29 @@ function switchStage(num) {
   const target = document.getElementById('stage' + num);
   if (target) {
     target.classList.add('active');
-    // Smooth scroll to panel
-    setTimeout(() => {
-      target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 100);
+    target.scrollIntoView({block:'start',behavior:'instant'});
+    document.querySelectorAll('.timeline-item').forEach(t=>t.setAttribute('aria-pressed',t.dataset.stage==num));
+    navLinks.forEach(a=>a.classList.toggle('active',a.dataset.section==='stage'+num));
   }
 }
-
+document.querySelectorAll('.timeline-item, .flip-card').forEach(el=>{
+  el.tabIndex=0;
+  el.setAttribute('role','button');
+  el.setAttribute('aria-pressed',el.classList.contains('active'));
+  if(el.dataset.stage)el.setAttribute('aria-controls','stage'+el.dataset.stage);
+  else {
+    const sync=()=>{
+      const flipped=el.classList.contains('flipped');
+      el.setAttribute('aria-pressed',flipped);
+      el.querySelector('.flip-card-front').setAttribute('aria-hidden',flipped);
+      el.querySelector('.flip-card-back').setAttribute('aria-hidden',!flipped);
+    };
+    sync();el.addEventListener('click',sync);
+  }
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}
+  });
+});
 // ===== Intersection Observer for fade-in animations =====
 const observerOptions = {
   threshold: 0.1,
@@ -1665,8 +1703,8 @@ const observer = new IntersectionObserver((entries) => {
 
 // Observe cards for animation
 document.querySelectorAll('.challenge-card, .principle-card, .info-card, .method-card, .flip-card, .toolbox-principle, .chain-node, .summary-card').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(20px)';
+  el.style.opacity = '1';
+  el.style.transform = 'none';
   el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
   observer.observe(el);
 });
@@ -1683,7 +1721,7 @@ navLinks.forEach(link => {
     } else if (sectionId.startsWith('stage')) {
       const stageNum = sectionId.replace('stage', '');
       switchStage(parseInt(stageNum));
-      target = document.getElementById('stages-section');
+      return;
     } else if (sectionId === 'toolbox') {
       target = document.getElementById('toolbox');
     }
@@ -1691,7 +1729,7 @@ navLinks.forEach(link => {
     if (target) {
       const offset = 110;
       const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
+      window.scrollTo({ top, behavior: 'instant' });
     }
   });
 });
