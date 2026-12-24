@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>第一次约围棋试听课｜课堂案例、老师和选课指南 · 萝卜干围棋教育</title>
-<meta name="description" content="从三段真实课堂了解萝卜干老师的教法，比较围棋一对一与专题训练营，看看试听前要问什么、试听时可以观察什么。">
+<title>围棋课堂实录、亲子试走与分阶段学习路线 · 萝卜干围棋教育</title>
+<meta name="description" content="看三段课堂录屏，在棋盘上试走，按学棋阶段选择亲子练习，比较围棋一对一与专题训练营，看看试听前要问什么、试听时可以观察什么。">
 <link rel="canonical" href="https://www.weiqiluobogan.com/parents/first-lesson.html">
 <meta name="theme-color" content="#f9f6ed">
 <link rel="icon" href="/assets/logo.webp">
@@ -94,9 +94,159 @@ h3{margin:10px 0 9px;font-size:20px}
 .jump a:last-child{color:var(--red);background:#faf1e9}
 .jump a:last-child:after{width:2em}
 @media(min-width:701px) and (max-width:800px){.desk{width:43%}}
-@media(max-width:374px){.jump a{font-size:13px}}</style>
+@media(max-width:374px){.jump a{font-size:13px}}
+[hidden]{display:none!important}
+.jump .wrap{grid-template-columns:repeat(7,1fr)}
+.jump a[aria-current]:after{width:2em}
+.jump a{min-width:0}
+.hero-actions{display:flex;gap:12px;margin-top:18px}
+.hero-actions a,.inline-link,.journey a{display:inline-flex;align-items:center;justify-content:center;font-size:15px;min-height:46px;font-weight:600}
+.hero-actions a{background:#1c5145;border-radius:10px;color:white;padding:8px 18px}
+.hero-actions a+a{background:#fffcf4;border:1px solid #a8b7a5;color:#214f44}
+.pills,.options,.playbar,.path{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.pills{max-width:580px;margin-bottom:16px}
+.pills button,.options button,.playbar button,.path button{min-height:46px;font:600 16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;border:1px solid #cbd4c7;color:var(--jade);background:#fffdf6;border-radius:11px;min-width:0;padding:7px 4px}
+.pills [aria-pressed=true],.options [aria-pressed=true],.playbar #next:not(:disabled){color:white;background:var(--jade);border-color:var(--jade)}
+.playbar button:disabled{background:#eeeae1;color:#706b60;cursor:default}
+.reel,.sim{display:grid;grid-template-columns:minmax(0,42%) 1fr;align-items:center;gap:clamp(24px,4vw,56px);padding:24px;border-radius:20px;background:#fffef9;border:1px solid #dbd9c9}
+.reel{align-items:start}
+.screen{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;border-radius:14px 14px 0 0;background:#e4bb73}
+.screen video{width:100%;height:100%;display:block;object-fit:contain}
+#watch{position:absolute;bottom:12px;right:12px;display:flex;align-items:center;gap:8px;border-radius:32px;padding:8px 17px 8px 12px;background:#123d33f5;color:#fff;min-height:46px;box-shadow:0 3px 12px #2f271c44;border:1px solid #fff9;font:500 15px/1.5 sans-serif}
+#watch:after{content:"";position:absolute;inset:0}
+#watch span{font-size:15px}
+#caption{padding:12px 16px;border-radius:0 0 14px 14px;color:#fffaf0;background:#1b443a;font-size:15px;line-height:1.6;min-height:76px}
+.marker,#from-level{font-size:14px;font-weight:600;letter-spacing:.055em;color:var(--red)}
+.watch-copy h3,.journey h3{font-size:24px;margin:6px 0 10px}
+.inline-link,.journey a{margin-top:4px;text-decoration:underline;text-underline-offset:5px}
+.notes{grid-template-columns:1fr;margin-top:12px}
+.notes article{margin:0;box-shadow:none;border:0;padding:16px 19px;background:#f6f3ea}
+.notes .tag:before{display:none}.notes .tag{font-size:13px}.notes h3{font-size:19px;margin:4px 0 8px}
+.notes article p{font-size:15px;line-height:1.7;margin-bottom:8px}
+.notes .look{padding-top:9px}.notes .look b{display:inline;margin-right:5px}
+.goban{position:relative;width:100%;aspect-ratio:1;border-radius:11px;background:linear-gradient(125deg,#f6d696,#f3c987 45%,#dea45e);box-shadow:0 4px 0 #a87240,0 8px 16px -8px #44210b55}
+.goban svg{width:100%;display:block}
+.stone,.spot{position:absolute;transform:translate(-50%,-50%);width:13.6%;aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #3828145c}
+.stone.b{background:radial-gradient(circle at 32% 24%,#626d68,#202925 48%,#101614 75%)}
+.stone.w{background:radial-gradient(circle at 32% 24%,white,#fdfbf3 52%,#d6cdba 80%)}
+.stone.latest:before,.stone.eye:before{content:"";position:absolute;inset:28%;border:3px solid #aa3327;border-radius:50%}
+.stone.b.latest:before{border-color:#ffca78}
+.stone.eye{box-shadow:none;background:transparent}.stone.eye:before{border-color:#005b46;inset:23%;box-shadow:0 0 0 1px #fff7d7}
+.spot{border:2px solid #fff4d4;background:#ae3f25;color:white;font:bold clamp(14px,3.9vw,19px)/1.2 Arial,sans-serif;display:grid;place-items:center;padding:0;touch-action:manipulation}
+.spot:hover{background:#6f2213}
+.legend,.mini{font-size:14px;color:#586456;line-height:1.6;margin-top:12px}
+.legend{text-align:center}
+.options{grid-template-columns:1fr 1fr;margin:12px 0 16px}
+#comment{background:#f3f2e8;padding:17px;border-radius:13px;min-height:154px;margin-bottom:16px}
+#comment strong{color:#1c4a3d;font-size:18px}
+#comment p{margin-top:5px;line-height:1.72}
+.family{padding:15px 0 0}.family b{color:var(--red)}
+.path{grid-template-columns:repeat(4,1fr);position:relative;gap:0;isolation:isolate}
+.path:before{position:absolute;content:"";top:24px;left:12.5%;right:12.5%;border-top:2px solid #c3cdbb;z-index:-1}
+.path button{background:transparent;border:0;display:flex;gap:6px;align-items:center;flex-direction:column;padding:3px;color:#626b5f}
+.path button span{height:44px;width:44px;border:1px solid #c6cbbc;border-radius:50%;background:#fffcf3;display:grid;place-items:center;font:italic 600 20px/1.3 Georgia,serif}
+.path button[aria-pressed=true]{color:var(--red)}
+.path button[aria-pressed=true] span{background:var(--red);color:white;border-color:var(--red);box-shadow:0 0 0 4px #f0dfcd}
+.journey>div{margin-top:16px;background:#eff2e9;border:1px solid #d4dfd1;border-radius:16px;padding:22px 28px}
+.journey p{max-width:45em}
+.journey dl{margin:14px 0 6px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+.journey dt{font-weight:600;color:var(--jade)}.journey dd{margin:0}
+.journey a{margin-right:22px}.journey a:last-child{color:var(--red)}
+#from-level{margin-top:12px}
+@media(max-width:760px){
+ .hero-actions{margin-top:14px}.hero-actions a{padding:8px 14px;font-size:14px}
+ .reel,.sim{display:block;padding:14px;border-radius:16px}
+ .reel>div:first-child,.mat{max-width:390px;margin:auto}
+ .watch-copy,.coach{margin-top:18px}
+ .pills{gap:6px;margin:0 auto 12px}.pills button,.options button,.playbar button{font-size:14px}
+ .watch-copy h3,.journey h3{font-size:21px}
+ .notes article,.journey>div{padding:16px}
+ .journey dl{gap:10px;grid-template-columns:1fr}.journey dd{margin-top:-7px}
+ #comment{padding:12px;min-height:126px;margin-bottom:12px}
+ .playbar button{min-height:46px}
+ .jump a{font-size:14px}
+ .screen{max-width:100%}
+ .spot{font-size:15px}
+}
+@media(max-width:355px){.pills button{font-size:13px}.jump a{font-size:13px}.reel,.sim{padding:10px}.options{gap:5px}.spot{font-size:13px}}
+@media print{.hero-actions,.pills,.playbar,.options,#watch{display:none}.notes article[hidden],.journey>div[hidden]{display:block!important}}
+#watch{bottom:auto;top:10px;right:10px}
+#watch:after{display:none}
+.screen video:not([controls]){cursor:pointer}
+@media(max-width:760px){
+ .sim .coach{margin-top:10px}
+ .sim .legend{font-size:13px;margin-top:7px}
+ .sim .options{margin:6px 0 9px}
+ .sim #comment{min-height:116px;padding:10px 12px;line-height:1.55;margin-bottom:10px}
+ .sim #comment p{font-size:15px;line-height:1.58;margin-top:2px}
+ .sim #comment strong{font-size:16px}
+ #watch{font-size:14px}
+}
+@media(max-width:760px) and (max-height:735px){
+ .sim .mat{max-width:min(100%,40vh)}
+ .sim .legend{display:none}
+ .sim .coach{margin-top:12px}
+ .spot{font-size:13px}
+}
+@media(max-width:760px) and (max-height:550px){.sim .mat{max-width:255px}}
+</style>
 <script defer src="/assets/js/trial.js?v=2"></script>
-</head>
+<style>#reels button,#reels button[aria-pressed=true]{border-radius:7px}
+#stage1 a{margin-top:0}
+#route .lead{margin-bottom:10px}
+header.internal{color:#52685c;background:#f5f1e6;font:500 14px/1.6 "Songti SC",serif;letter-spacing:.09em;padding:10px}
+#cases #prompt{margin:0 0 18px;font-size:clamp(25px,4vw,38px);line-height:1.42;letter-spacing:.02em}
+h2{font-size:clamp(23px,3.2vw,31px)}
+#cases .reel,.sim{border:none;border-radius:0;background:none;padding:0;gap:38px}
+#cases .pills{max-width:520px;margin:0 0 20px}
+#cases .pills button{border-radius:7px;font-size:15px}
+#cases .watch-copy{padding-top:6px}
+.watch-copy #replay{font:600 21px/1.85 "Songti SC",STSong,SimSun,serif;color:#173e35;max-width:22em}
+.watch-copy .notes{margin:20px 0 0}
+.watch-copy .notes article{background:transparent;border:0;border-top:1px solid #dcd7c9;border-radius:0;padding:17px 0 0}
+.watch-copy .notes article p{font-size:17px;line-height:1.95;color:#4f4a3f;max-width:29em;margin:0}
+.watch-copy .inline-link{color:#923823}
+#cases .mini{margin-top:22px;color:#716b60}
+.journey>div{background:transparent;border:0;border-radius:0;padding:12px 0 0}
+.journey h3{color:#245449;margin-bottom:16px}
+.journey p{margin:0 0 13px;font-size:17px;line-height:1.9;max-width:36em}
+.path{max-width:600px;margin:8px 0 4px}
+.path:before,.path button span{display:none}
+.path button{justify-content:center;min-height:44px;border-bottom:2px solid #d5d7cc;border-radius:0}
+.path button[aria-pressed=true]{border-color:var(--red)}
+#comment{background:#f1eee4;border-radius:6px}
+#watch{font-size:14px}
+@media(max-width:760px){.content>section{padding:24px 0}.watch-copy #replay{font-size:18px;line-height:1.75}.watch-copy .notes article p,.journey p{font-size:16px}.watch-copy .notes{margin-top:8px}#cases .pills button{font-size:14px}#cases .pills{margin-bottom:14px}#cases #prompt{margin-bottom:14px}#cases .watch-copy{padding:0}#caption{font-size:14px;min-height:62px;display:flex;align-items:center}#try .sim .mat{max-width:min(100%,40vh,390px)}}
+@media(max-width:350px){#cases .pills button{font-size:13px}}
+</style><style>@media screen{
+.opening{background:radial-gradient(ellipse at 70% 36%,#10474b 0,transparent 47%),linear-gradient(117deg,#071821 0,#0c2b33 69%,#081b26 100%)!important;color:#f7fcfb}
+.opening:before{content:"";pointer-events:none;position:absolute;inset:0;background-image:linear-gradient(#85eee00a 1px,transparent 1px),linear-gradient(90deg,#85eee00a 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(100deg,transparent 4%,#000 85%)}
+.lumen{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 16px #00101659)}
+}@media screen{
+.opening{position:relative}
+.opening h1{color:#fffef9}
+.opening .overline{color:#91ebd8}
+.opening .overline:before{background:currentColor}
+.opening .intro{position:relative;z-index:1}
+.opening .intro p:not(.overline){color:#d0e6e2}
+.opening .lumen{width:43%;max-width:445px}
+.hero-actions a{background:#91ebd8;color:#072b2b}
+.hero-actions a+a{background:#ffffff08;border-color:#609790;color:#e3fff9}
+.hero-actions a:hover{box-shadow:0 0 0 2px white}
+.jump a[aria-current]{background:#e3f3ee;color:#11534c}
+.jump a[aria-current]:after{background:#218373}
+#reels button[aria-pressed=true],.path button[aria-pressed=true]{background:#13534e;color:white;border-color:#13534e}
+#cases #caption{background:#0d3338;color:#f6ffff}
+#cases .screen{background:#0d3338}
+#comment{border-inline-start:3px solid #278579;background:#e9f3ef}
+.journey a.pass-on{display:flex;width:fit-content;padding:0 16px;border:1px solid #729e97;border-radius:9px;margin-top:14px;color:#154f47;text-decoration:none}
+}
+@media screen and (max-width:760px){.opening .lumen{position:absolute;width:min(42vw,242px);top:12px;right:-4%}}
+@media screen and (max-width:360px){.opening .lumen{width:38vw;top:28px}}
+</style><style>
+@media screen and (min-width:361px) and (max-width:760px){.opening .lumen{width:min(39vw,205px)}}
+@media print{.lumen{display:none}}
+</style></head>
 <body>
 <a class="skip" href="#cases">跳到课堂案例</a>
 <header class="mast"><div class="wrap">
@@ -107,68 +257,70 @@ h3{margin:10px 0 9px;font-size:20px}
 <section class="opening"><div class="wrap">
 <div class="intro"><p class="overline">给家长的试听指南</p>
 <h1>一节围棋课，<br>家长可以看什么？</h1>
-<p>看孩子遇到难题时，老师怎么问。<br>再听听孩子能不能讲出自己的想法。</p></div>
-<svg viewBox="0 0 360 236" class="desk" aria-hidden="true" focusable="false">
-<defs><linearGradient id="wood" x2="1" y2=".7"><stop stop-color="#f8db9e"/><stop offset=".72" stop-color="#eab672"/><stop offset="1" stop-color="#dda467"/></linearGradient>
-<radialGradient id="ink" cx=".28" cy=".22" r=".83"><stop stop-color="#5d6865"/><stop offset=".6" stop-color="#24302d"/><stop offset="1" stop-color="#0a1716"/></radialGradient>
-<radialGradient id="ivory" cx=".3" cy=".2" r=".85"><stop stop-color="white"/><stop offset=".72" stop-color="#fffdf3"/><stop offset="1" stop-color="#d3c7ad"/></radialGradient>
-<pattern id="grain" width="17" height="19" patternUnits="userSpaceOnUse"><path d="M3 0q3 9 0 19M8 0q-2 13 0 19" fill="none" stroke="#986126" opacity=".12"/></pattern>
-<pattern id="lines" width="22" height="22" x="0" y="0" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="#765536" stroke-width="1.8"/></pattern>
-<g id="black"><ellipse cy="2" rx="10.6" ry="10.5" fill="#633506" opacity=".36"/><circle r="10.5" fill="url(#ink)"/></g>
-<g id="white"><ellipse cy="2" rx="10.6" ry="10.5" fill="#633506" opacity=".36"/><circle r="10.5" fill="url(#ivory)"/></g>
-</defs>
-<ellipse cx="186" cy="143" rx="153" ry="76" fill="#557559" opacity=".09"/>
-<g transform="translate(104 18) rotate(-8 88 88)">
-<rect x="-16" y="-7" width="208" height="208" rx="9" fill="#96592b"/><rect x="-16" y="-13" width="208" height="208" rx="9" fill="#c28348"/>
-<rect x="-16" y="-16" width="208" height="208" rx="9" fill="url(#wood)"/><rect x="-16" y="-16" width="208" height="208" rx="9" fill="url(#grain)"/>
-<rect width="176" height="176" fill="url(#lines)" stroke="#583917" stroke-width="1.5"/>
-<g fill="#553e27"><circle cx="44" cy="44" r="2.5"/><circle cx="132" cy="44" r="2.5"/><circle cx="88" cy="88" r="2.5"/><circle cx="44" cy="132" r="2.5"/><circle cx="132" cy="132" r="2.5"/></g>
-<use href="#black" x="132" y="44"/><use href="#white" x="44" y="44"/><use href="#white" x="132" y="132"/><use href="#black" x="44" y="132"/>
-<use href="#black" x="66" y="66"/><use href="#white" x="66" y="44"/><use href="#black" x="88" y="66"/><use href="#white" x="88" y="44"/><use href="#black" x="110" y="110"/>
-<circle cx="110" cy="110" r="5" fill="none" stroke="#f1b970" stroke-width="1.8"/>
-</g>
-<g transform="translate(49 106) rotate(12)">
-<rect x="0" y="3" width="102" height="97" rx="5" fill="#b4a68b"/><rect width="102" height="97" rx="5" fill="#fffdf2"/>
-<path d="M12 29H90M12 45H90M12 61H90M12 77H90" stroke="#d1d9ce"/>
-<path d="M13 23q15-9 25-1t21-4M13 40q8 3 16-4t24 2M13 56q6-5 15-2t13-4" stroke="#426459" stroke-width="2" fill="none" stroke-linecap="round"/>
-<path d="M60 54l7 6 17-24" stroke="#b73b27" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<g transform="translate(64 76) rotate(-36)"><path d="M0 0L15-5H95V5H15Z" fill="#e2b377"/><path d="M0 0L6-2V2Z" fill="#202524"/><rect x="15" y="-5" width="80" height="10" fill="#b03e26"/><rect x="15" y="-4" width="80" height="3" fill="#da7450"/><rect x="90" y="-5" width="7" height="10" fill="#c5b995"/></g></g>
-<use href="#black" transform="translate(310 193) scale(1.18)"/><use href="#white" transform="translate(290 214) scale(1.2)"/>
-</svg>
+<p>看孩子遇到难题时，老师怎么问。<br>再听听孩子能不能讲出自己的想法。</p><div class="hero-actions"><a href="#cases">看课堂片段</a><a href="#route">选学习阶段</a></div></div>
+<svg class="lumen" viewBox="0 0 560 460" aria-hidden="true" focusable="false" fill="none"><defs><radialGradient id="Ob" cx=".33" cy=".22" r=".81"><stop offset="0" stop-color="#536e7a"/><stop offset=".29" stop-color="#1e333e"/><stop offset=".78" stop-color="#060e18"/><stop offset="1" stop-color="#04090e"/></radialGradient><radialGradient id="Iv" cx=".33" cy=".22" r=".81"><stop offset="0" stop-color="white"/><stop offset=".29" stop-color="#f3fff8"/><stop offset=".78" stop-color="#bddbd8"/><stop offset="1" stop-color="#83b2bf"/></radialGradient><radialGradient id="halo" cx=".33" cy=".22" r=".81"><stop offset="0" stop-color="#fac06a"/><stop offset=".29" stop-color="#edb956a0"/><stop offset=".78" stop-color="#edb95640"/><stop offset="1" stop-color="#edb95600"/></radialGradient><linearGradient id="crystal" x2=".8" y2="1"><stop stop-color="#275566"/><stop offset=".45" stop-color="#1a4d52"/><stop offset="1" stop-color="#0a282e"/></linearGradient><linearGradient id="edge" x2="1" y2=".35"><stop stop-color="#63bfb9"/><stop offset=".38" stop-color="#1d4949"/><stop offset=".58" stop-color="#a1f9dc"/><stop offset="1" stop-color="#25777d"/></linearGradient><g id="plate"><rect x="-198" y="-198" width="396" height="396" rx="10"/></g><g id="sOb"><ellipse rx="23" ry="21" cx="1" cy="4" fill="#0008"/><ellipse rx="21" ry="21" fill="url(#Ob)" stroke="#d4fff94a"/><ellipse cx="-7" cy="-10" rx="7" ry="3" transform="rotate(-28 -7 -10)" fill="#fff" opacity=".23"/></g><g id="sIv"><ellipse rx="23" ry="21" cx="1" cy="4" fill="#0008"/><ellipse rx="21" ry="21" fill="url(#Iv)" stroke="#d4fff94a"/><ellipse cx="-7" cy="-10" rx="7" ry="3" transform="rotate(-28 -7 -10)" fill="#fff" opacity=".23"/></g></defs><g transform="translate(280 223) scale(1 .77) rotate(-25)"><use href="#plate" x="-13" y="28" fill="#001016" opacity=".65"/><use href="#plate" x="-6" y="13" fill="#0e3b40" stroke="url(#edge)" stroke-width="2"/><use href="#plate" x="-4.6" y="10" fill="url(#edge)"/><use href="#plate" x="-3.2" y="7" fill="url(#edge)"/><use href="#plate" x="-1.8" y="4" fill="url(#edge)"/><use href="#plate" fill="url(#crystal)" stroke="#98f6e2" stroke-width="1.4"/><path stroke="#9ce7dc" stroke-opacity=".65" d="M-176 -176v352M-176 -176h352M-132 -176v352M-176 -132h352M-88 -176v352M-176 -88h352M-44 -176v352M-176 -44h352M0 -176v352M-176 0h352M44 -176v352M-176 44h352M88 -176v352M-176 88h352M132 -176v352M-176 132h352M176 -176v352M-176 176h352"/><circle cx="0" cy="0" r="4" fill="#b1efdf"/><circle cx="88" cy="88" r="4" fill="#b1efdf"/><circle cx="-88" cy="88" r="4" fill="#b1efdf"/><circle cx="-88" cy="-88" r="4" fill="#b1efdf"/><circle cx="88" cy="-88" r="4" fill="#b1efdf"/><circle cx="-176" cy="88" r="41" fill="url(#halo)"/><circle cx="-176" cy="88" r="14" stroke="#ffd794" stroke-width="3"/><circle cx="-176" cy="88" r="4" fill="#ffdc97"/><use href="#sOb" transform="translate(-132 0) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sOb" transform="translate(-88 0) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sOb" transform="translate(-44 0) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sOb" transform="translate(0 0) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sOb" transform="translate(-176 44) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sIv" transform="translate(-132 44) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sIv" transform="translate(-88 44) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sIv" transform="translate(-44 44) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sOb" transform="translate(0 44) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sOb" transform="translate(-132 88) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sOb" transform="translate(-88 88) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sIv" transform="translate(-44 88) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sOb" transform="translate(0 88) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sIv" transform="translate(-132 132) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sIv" transform="translate(-88 132) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sIv" transform="translate(-44 132) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sOb" transform="translate(0 132) rotate(25) scale(1 1.11) translate(0 -5)"/><use href="#sIv" transform="translate(-44 176) rotate(25) scale(1 1.11) translate(0 -5)"/></g></svg>
 </div></section>
 <nav class="jump" aria-label="试听指南章节"><div class="wrap">
-<a href="#cases">课堂案例</a><a href="#teacher">认识老师</a><a href="#courses">怎么选课</a><a href="#faq">试听问答</a><a href="#ask">咨询</a>
-</div></nav>
+<a href="#cases">课堂</a><a href="#try">试走</a><a href="#route">路线</a><a href="#teacher">老师</a><a href="#courses">课程</a><a href="#faq">问答</a><a href="#ask">咨询</a></div></nav>
 <div class="wrap content">
 <section id="cases">
-<div class="kicker">课堂手记</div>
-<h2>三段课堂，三个小问题</h2>
-<p class="lead">根据三节课的转写记录匿名整理。每段末尾附一条试听观察建议。</p>
-<div class="notes">
-<article>
-<div class="tag">理解棋形</div>
-<h3>鞋子没有鞋带，怎么办？</h3>
-<p>讲到这道题里“扳”完还要“粘”时，老师把两步棋比作穿鞋和系鞋带。课堂上有人提醒，有的鞋根本没有鞋带。</p>
-<p>老师换了个例子。穿上外套，还得扣扣子或拉拉链。借着这个日常动作，老师把棋盘上前后两步的关系讲给孩子听。</p>
-<div class="look"><b>试听时看</b> 孩子提出不同意见，老师愿不愿意换个例子？</div>
-</article>
-<article>
-<div class="tag">做题习惯</div>
-<h3>算得快，为什么要慢下来？</h3>
-<p>一节死活题课快结束时，老师先肯定了孩子的计算能力，又提起几道练习。孩子还没看清题目，就已经动笔了。</p>
-<p>老师留下一个具体要求，先把题目看完整，再写答案。下次做题，家长也能观察到这一步。</p>
-<div class="look"><b>试听时看</b> 除了知道对错，孩子能不能说出下次先做什么？</div>
-</article>
-<article>
-<div class="tag">布局判断</div>
-<h3>选了 C 点，理由是什么？</h3>
-<p>面对一道布局选择题，老师先问选 C 的理由，接着把问题拆小。这块棋结实吗？对方先走，它还安全吗？</p>
-<p>在这个局面里，确认没有急着要救的棋之后，老师才带着学生比较，哪一处能让自己展开，又限制对手发展。</p>
-<div class="look"><b>试听时听</b> 孩子有没有机会解释自己的选择，再试另一种走法？</div>
-</article>
+<h2 id="prompt">这两颗黑子，你救不救？</h2>
+<div class="pills" id="reels" role="group" aria-label="选择课堂片段">
+<button type="button" aria-pressed="true" data-film="eyes">救两颗子</button>
+<button type="button" aria-pressed="false" data-film="connect">扳了要粘吗</button>
+<button type="button" aria-pressed="false" data-film="direction">为什么选 C</button>
 </div>
-<a class="more" href="/buju-practice.html">和孩子试三道布局题 <span>→</span></a>
+<div class="reel">
+<div>
+<div class="screen">
+<video id="lesson" muted playsinline webkit-playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture  aria-label="做活与破眼，静音课堂录屏" aria-describedby="caption"></video>
+<button type="button" id="watch"><span aria-hidden="true">▶</span><b>播放 9 秒</b></button>
+</div>
+<div id="caption">左下角，找到挨在一起的两颗黑子了吗？</div>
+</div>
+<div class="watch-copy">
+<p id="replay"></p>
+<a class="inline-link" href="#try">我来摆一摆 →</a>
+<div class="notes"><article><p>讲这手棋的时候，我拿穿鞋打了个比方。鞋穿好了，接下来干什么？系鞋带。偏偏那双鞋没鞋带儿。那咱们换一个，外套穿上了，扣子总得扣上吧？没扣子，拉链也行。</p></article><article><p>那天有好几道题，题目还没看清楚，孩子就已经动笔了。快下课时，我跟他说，今天这题挺难的，你算得挺好。下回咱们改一件事，题看完了再写。</p></article><article><p>选了 C，咱们就从 C 这儿往下想。你担心的这块黑棋结实不结实？白棋先走，能把咱们杀掉吗？这块棋已经安定了，咱们再看上边那个 B 点。要是让白棋先走，白棋想不想来？</p></article></div>
+</div></div>
+<p class="mini">三段棋盘画面节选自课堂录屏，已静音。讲解按课堂记录改写，非逐字原话。</p>
 </section>
+<section id="try">
+<h2>给你黑棋，咱俩换着下。</h2>
+<p class="lead">还是第一段里那两颗黑子。点 A3 接回来，或者先走 A2，看看白棋怎么应。</p>
+<div class="sim">
+<div class="mat">
+<div class="goban" id="goban" role="group" aria-label="九路棋左下角，选择 A3 或 A2">
+<svg viewBox="0 0 350 350" aria-hidden="true" focusable="false">
+<defs><pattern id="woodline" width="27" height="29" patternUnits="userSpaceOnUse"><path d="M6 0Q9 15 6 29M19 0Q17 15 19 29" stroke="#8f6329" stroke-width=".6" fill="none" opacity=".16"/></pattern></defs>
+<rect width="350" height="350" fill="url(#woodline)"/>
+<path d="M55 0V295H350 M105 0V295 M155 0V295 M205 0V295 M255 0V295 M305 0V295 M55 45H350 M55 95H350 M55 145H350 M55 195H350 M55 245H350" fill="none" stroke="#724921" stroke-width="1.3"/>
+<g fill="#543414"><circle cx="155" cy="195" r="3.6"/><circle cx="255" cy="95" r="3.6"/></g>
+<g font-family="Arial,sans-serif" font-size="17" font-weight="600" fill="#593718" text-anchor="middle">
+<text x="55" y="341">A</text><text x="17" y="301">1</text><text x="105" y="341">B</text><text x="17" y="251">2</text><text x="155" y="341">C</text><text x="17" y="201">3</text><text x="205" y="341">D</text><text x="17" y="151">4</text><text x="255" y="341">E</text><text x="17" y="101">5</text><text x="305" y="341">F</text><text x="17" y="51">6</text></g></svg>
+<div id="stones" aria-hidden="true"></div>
+<button class="spot" id="spot3" type="button" data-point="A3" aria-label="A3，接回两颗黑子">A3</button>
+<button class="spot" id="spot2" type="button" data-point="A2" aria-label="A2，先占白棋要点">A2</button>
+</div>
+<p class="legend">红圈、金圈是刚下的棋，绿圈是眼。</p>
+</div>
+<div class="coach">
+<div class="marker" id="line">黑先　·　选一个点</div>
+<div class="options">
+<button type="button" data-point="A3">接在 A3</button>
+<button type="button" data-point="A2">先下 A2</button>
+</div>
+<div id="comment" role="status" aria-live="polite" aria-atomic="true"><strong>先别点，拿手指比画一下。</strong><p>你下完这手，要是换你拿白棋，你往哪儿下？</p></div><div class="playbar"><button type="button" id="prev" disabled>上一步</button><button type="button" id="next" disabled>下一手</button><button type="button" id="redo">重来</button></div>
+<p class="mini">从 A3 开始的四手，照着录像摆。课上还讲到了 A2，后面两手是为方便比较另摆的。这里只看这两种下法。</p>
+</div></div>
+</section>
+<section id="route">
+<h2>在家怎么陪孩子下棋？</h2>
+<p class="lead">挑一件孩子最近碰到的事，拿他的棋摆一摆。</p>
+<div class="path" role="group" aria-label="选择学棋阶段">
+<button type="button" aria-pressed="true" data-stage="启蒙" aria-controls="stage0"><span>01</span>启蒙</button><button type="button" aria-pressed="false" data-stage="级位" aria-controls="stage1"><span>02</span>级位</button><button type="button" aria-pressed="false" data-stage="冲段" aria-controls="stage2"><span>03</span>冲段</button><button type="button" aria-pressed="false" data-stage="段位" aria-controls="stage3"><span>04</span>段位</button>
+</div>
+<div class="journey"><div id="stage0"><h3>把棋子挪到角上，再数数。</h3><p>空棋盘上，往正中间放一颗黑子。孩子说有四口气，你就请他一口一口指给你看。</p><p>要是把斜对角也算进去了，拿颗白子摆在斜对角，再问他，刚才指的上下左右，哪一口被堵住了？</p><p>再把黑子挪到边上，最后放到角上。四口、三口、两口。数完了，换他摆，考考你。</p><a class="pass-on" href="#ask">咨询启蒙学习 →</a></div><div id="stage1"><h3>孩子说“我没看见他要吃我”。</h3><p>把棋退回到被吃之前，把对方的棋子递给孩子。</p><p>“换你拿白棋。刚才白棋怎么把这两颗黑子吃掉的？摆给我看。”</p><p>让他替对手吃一遍。再换回来，轮到他救。他要是说“这两颗我不要了”，也别急着纠正，让他摆给你看。</p><a href="#try">回去摆摆那两颗黑子 →</a><a class="pass-on" href="#ask">咨询级位学习 →</a></div><div id="stage2"><h3>准备冲段，拿哪盘棋来复盘？</h3><p>挑一盘孩子还记得自己当时在想什么的棋。哪儿想了半天，就从哪儿摆。</p><p>“你当时还想过下哪儿？”</p><p>把实战那一手和没选的那一手各摆一遍。让孩子替对方应一手，再问他愿意留哪张图。哪怕他还是选原来那手，能讲出理由，这盘就没白摆。</p><a class="pass-on" href="#ask">咨询冲段学习 →</a></div><div id="stage3"><h3>这块棋非吃不可吗？</h3><p>找一盘本来占优、后来越下越乱的棋，退到孩子决定要追着对方吃的那一手。</p><p>“这块棋要是吃不着，咱们还够赢吗？”</p><p>先估一估双方的空，再看看自己的棋有没有薄的地方。把追着杀和收住手两种下法摆出来，让孩子选一张自己愿意接着下的图。</p><a class="pass-on" href="#ask">咨询段位学习 →</a></div></div></section>
 <section id="teacher">
 <div class="kicker">认识老师</div>
 <div class="teacher-card">
@@ -220,7 +372,7 @@ h3{margin:10px 0 9px;font-size:20px}
 <div id="choices" role="group" aria-label="选择咨询话题" hidden>
 <button type="button" aria-pressed="true">零基础</button><button type="button" aria-pressed="false">一对一</button><button type="button" aria-pressed="false">专题营</button><button type="button" aria-pressed="false">还不确定</button>
 </div>
-<p id="draft" aria-live="polite">老师您好，孩子刚接触围棋，请问适合先试哪种课？想了解授课老师、方式、时长和费用。</p>
+<p id="from-level" hidden></p><p id="draft" aria-live="polite">老师您好，孩子刚接触围棋，请问适合先试哪种课？想了解授课老师、方式、时长和费用。</p>
 <a class="cta" data-trial href="/#contact">加微信咨询试听 →</a>
 <p class="fine">添加老师后，请在微信里粘贴并发送。双方确认时间后再上课。</p>
 </div>
@@ -278,4 +430,105 @@ h3{margin:10px 0 9px;font-size:20px}
  window.addEventListener('scroll',highlight,{passive:true});highlight();
 })();
 </script>
-</body></html>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const films=[["eyes",9,"死活题","这两颗黑子，你救不救？","你看，B3、C3 这两颗黑子就剩一口气了。咱们把它俩救回来。好，现在你下白棋，你往哪儿走？",[[0,"左下角，找到挨在一起的两颗黑子了吗？"],[3.4,"黑棋接上了。"],[5,"白棋抢了 A2。再看最底下。"],[7.2,"轮到白棋了。"],[7.8,"白棋下在 B1。左右各一只眼。"]]],["connect",9,"扳和粘","把黑 1 拿掉，你再看一眼。","看左下角，黑 1 的上边一颗，右边一颗。等老师把棋退回去，你指一指，刚才是哪儿把它俩连起来的？",[[0,"盯住黑 1。"],[2.4,"白棋走了。"],[3.7,"两手棋都退回去了。黑 1 刚才在哪儿？"]]],["direction",13,"布局","你选 C，给我讲讲理由。","先找到左下角的 C。你想在这儿补一手，怕白棋怎么走？来，你替白棋摆一下。",[[0,"先看上边，左边是白棋，右边是黑棋。"],[3,"框里的棋，哪一块得赶紧补？"],[7.6,"假如都不着急呢？"],[10.5,"顺着红箭头看。白棋想去，黑棋也想来。"]]]];
+const video=$('#lesson'),watch=$('#watch'),caption=$('#caption');
+let current=0;
+const mark=(buttons,n)=>buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+function describe(){
+ const cues=films[current][5];let t=cues[0][1];
+ for(const [time,text] of cues)if(video.currentTime>=time)t=text;
+ if(caption.textContent!==t)caption.textContent=t;
+}
+function showFilm(n){
+ video.pause();current=n;
+ const [file,seconds,label,title,desc,cues]=films[n];
+ video.controls=false;video.removeAttribute('src');
+ video.poster='/assets/classroom/'+file+'.webp';video.load();
+ watch.hidden=false;watch.querySelector('b').textContent='播放 '+seconds+' 秒';
+ video.setAttribute('aria-label',title+' 静音课堂录屏');
+ $('#prompt').textContent=title;$('#replay').textContent=desc;
+ const link=$('.watch-copy .inline-link');
+ link.href='#try';
+ link.hidden=n!==0;link.textContent='我来摆一摆 →';
+ caption.textContent=cues[0][1];
+ mark(all('#reels button'),n);
+ all('.notes article').forEach((e,i)=>e.hidden=i!==[1,0,2][n]);
+}
+all('#reels button').forEach((b,i)=>b.addEventListener('click',()=>showFilm(i)));
+function fallback(){
+ watch.hidden=false;video.controls=false;
+ watch.querySelector('b').textContent='重新播放';
+ caption.textContent='视频暂时无法播放。可以先读下方讲解，或在棋盘上试走。';
+}
+video.addEventListener('click',()=>{if(!watch.hidden)watch.click()});
+watch.addEventListener('click',()=>{
+ const n=current;
+ video.src='/assets/classroom/'+films[n][0]+'.mp4';
+ video.muted=true;video.controls=true;watch.hidden=true;
+ const p=video.play();if(p)p.catch(e=>{if(n===current&&e.name!=='AbortError')fallback()});
+});
+video.addEventListener('error',()=>{if(video.hasAttribute('src'))fallback()});
+video.addEventListener('timeupdate',()=>{if(!video.error)describe()});
+video.addEventListener('ended',()=>{watch.hidden=false;watch.querySelector('b').textContent='再看一遍';video.controls=false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause()});
+if('IntersectionObserver' in window)new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)video.pause()}).observe(video);
+showFilm(0);
+const nodes=[{"move": "", "board": ".....................................bbbb....bwwwb.....bbwb.....wwwb.......w....."}, {"move": "A3", "board": ".....................................bbbb....bwwwb....bbbwb.....wwwb.......w....."}, {"move": "A2", "board": ".....................................bbbb....bwwwb....bbbwb....wwwwb.......w....."}, {"move": "A5", "board": "....................................bbbbb....bwwwb....bbbwb....wwwwb.......w....."}, {"move": "B1", "board": "....................................bbbbb....bwwwb....bbbwb....wwwwb.....w.w....."}, {"move": "A2", "board": ".....................................bbbb....bwwwb.....bbwb....bwwwb.......w....."}, {"move": "A3", "board": ".....................................bbbb....bwwwb....w..wb....bwwwb.......w....."}, {"move": "B3", "board": ".....................................bbbb....bwwwb.....b.wb....bwwwb.......w....."}];
+const paths={A3:[0,1,2,3,4],A2:[0,5,6,7]};
+const explain=[["先别点，拿手指比画一下。","你下完这手，要是换你拿白棋，你往哪儿下？"],["黑 1　接在 A3","两颗子连回来了。你现在拿白棋，左下角还缺哪一手？"],["白 2　抢了 A2","看最底下，A1、B1、C1，三个空点挨在一起。"],["黑 3　补在 A5","轮你走白棋。只许摆一颗，怎么把底下这三个空点分开？"],["白 4　下在 B1","你数数，左边一只眼，右边一只眼。黑棋把两颗子救回来了，白棋也活了。"],["黑 1　先下 A2","白棋刚才想走的地方，咱们先走了。白棋要吃那两颗子，咱们就让它吃。"],["白 2　A3 提了两颗","先别忙着心疼那两颗子。刚下的这颗白子有几口气？你指给我看。"],["黑 3　B3 提回一颗","白 A3 就剩 B3 这一口气。再看角上，A2 已经是黑棋了。白棋再下到 B1，还能有刚才那两只眼吗？"]];
+let line='',step=0;
+function at(el,x,y){el.style.left=(55+50*x)/3.5+'%';el.style.top=(295-50*y)/3.5+'%'}
+function draw(moving=true){
+ const id=line?paths[line][step]:0,node=nodes[id],wrap=$('#stones');
+ wrap.replaceChildren();wrap.dataset.node=id;
+ for(let x=0;x<6;x++)for(let y=0;y<6;y++){
+   const code='ABCDEF'[x]+(y+1),stone=node.board[(8-y)*9+x];
+   if(stone==='.'&&!(id===4&&(code==='A1'||code==='C1')))continue;
+   const dot=document.createElement('i');dot.className='stone '+(stone==='.'?'eye':stone);
+   dot.dataset.pos=code;if(node.move===code)dot.classList.add('latest');at(dot,x,y);wrap.append(dot);
+ }
+ all('.spot').forEach(el=>el.hidden=!!line);
+ all('.options button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.point===line)));
+ const finish=line&&step===paths[line].length-1;
+ $('#line').textContent=line?(line==='A3'?'课上这么下':'换个下法')+'　·　第 '+step+' / '+(paths[line].length-1)+' 手':'黑先　·　选一个点';
+ $('#comment strong').textContent=explain[id][0];$('#comment p').textContent=explain[id][1];
+ $('#prev').disabled=!line;$('#next').disabled=!line||!!finish;
+ $('#next').textContent=finish?'已走完':'下一手';
+ if(moving&&innerWidth<=760){
+   const top=$('#goban').getBoundingClientRect().top,end=$('.playbar').getBoundingClientRect().bottom;
+   if(top<54||end>innerHeight-8)window.scrollBy({top:Math.max(top-59,end-innerHeight+10),behavior:'instant'});
+ }
+}
+at($('#spot3'),0,2);at($('#spot2'),0,1);
+all('[data-point]').forEach(el=>el.addEventListener('click',()=>{
+ line=el.dataset.point;step=1;draw();
+ if(el.classList.contains('spot'))$('#next').focus({preventScroll:true});
+}));
+$('#redo').onclick=()=>{line='';step=0;draw()};
+$('#prev').onclick=()=>{if(--step<=0){line='';step=0}draw()};
+$('#next').onclick=()=>{if(line&&step<paths[line].length-1){step++;draw()}};
+draw(false);
+const levels=all('.path button');
+function showStage(i){
+ mark(levels,i);all('.journey>div').forEach((el,j)=>el.hidden=i!==j);
+}
+levels.forEach((b,i)=>b.addEventListener('click',()=>showStage(i)));
+showStage(0);
+const questions=["老师您好，孩子刚开始接触围棋，想了解启蒙阶段怎么练数气。能否先约一次试听？", "老师您好，孩子能独立下棋，但容易漏看对手的应手。想了解适合的练习和试听安排。", "老师您好，孩子正在准备冲段，想带一盘棋讨论如何把计算用到实战。请问怎样预约？", "老师您好，孩子已到段位，想结合实战讨论形势判断和攻守选择。请问如何安排试听？"];
+
+all('.pass-on').forEach((b,i)=>b.addEventListener('click',()=>{
+ mark(all('#choices button'),-1);
+ $('#draft').textContent=questions[i];
+ $('#lb-text').textContent=questions[i];
+ $('#wx-heading').textContent='加微信咨询试听';
+ $('#ask .cta').textContent='加微信咨询试听 →';
+ $('#from-level').textContent='来自学习路线 · '+levels[i].dataset.stage;
+ $('#from-level').hidden=false;
+}));
+all('#choices button').forEach(el=>el.addEventListener('click',()=>$('#from-level').hidden=true));
+})();
+</script></body></html>
