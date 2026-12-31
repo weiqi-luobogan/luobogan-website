@@ -732,7 +732,24 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
     'White Player': '白方棋手',
     'Black Player': '黑方棋手',
     'White Rank': '白方段位',
-    'Black Rank': '黑方段位'
+    'Black Rank': '黑方段位',
+    'White Team': '白方队伍',
+    'Black Team': '黑方队伍',
+    'Handicap': '让子',
+    'Rules': '规则',
+    'Timing': '用时',
+    'Overtime': '读秒',
+    'Game Name': '棋局名称',
+    'Event': '赛事',
+    'Place': '地点',
+    'Round': '轮次',
+    'Result': '结果',
+    'Opening': '布局',
+    'Comments': '评论',
+    'Annotator': '注释者',
+    'Recorder': '记录者',
+    'Source': '来源',
+    'Copyright': '版权'
   };
   function localizeBesogo() {
     var root = document.getElementById('board');
@@ -745,10 +762,13 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
     });
     root.querySelectorAll('button, input[type="button"], td').forEach(function (el) {
       var text = (el.textContent || '').trim();
-      if (text && BESOGO_ZH[text] && el.children.length === 0) el.textContent = BESOGO_ZH[text];
-      if (el.tagName === 'BUTTON' && text && BESOGO_ZH[text]) {
-        el.setAttribute('aria-label', BESOGO_ZH[text]);
-        el.setAttribute('title', BESOGO_ZH[text]);
+      var value = (el.getAttribute('value') || '').trim();
+      var source = text || value;
+      if (source && BESOGO_ZH[source]) {
+        if (el.tagName === 'INPUT') el.setAttribute('value', BESOGO_ZH[source]);
+        else if (el.children.length === 0) el.textContent = BESOGO_ZH[source];
+        el.setAttribute('aria-label', BESOGO_ZH[source]);
+        el.setAttribute('title', BESOGO_ZH[source]);
       }
     });
   }
