@@ -474,6 +474,9 @@ if(window.matchMedia('(min-width:901px)').matches&&!/MicroMessenger/i.test(navig
       .toolbar { padding: 0 10px; }
       .tb-btn { padding: 0 12px; font-size: 13px; }
       .board-wrap { padding: 0 6px; margin-top: 10px; }
+      /* BesoGo writes a viewport-sized inline width. Keep the board inside the
+         padded mobile container instead of letting it create a horizontal scroll. */
+      #board { width: 100% !important; }
       .besogo-container button,
       .besogo-container input[type='button'] {
         min-height: 40px !important;
@@ -552,7 +555,7 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
 
   <!-- Hero -->
   <header class="hero">
-    <div class="hero-eyebrow">SGF · VIEWER · EDITOR</div>
+    <div class="hero-eyebrow">SGF · 棋谱 · 编辑器</div>
     <h1 class="hero-title">打开一份对局，静静地摆一遍</h1>
     <p class="hero-sub">
       老师发来的 SGF 文件，<span class="hl">在手机 / 平板上直接打开</span>，看回放、点棋盘落变化、导出保存。<br>
@@ -580,7 +583,7 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
         <label>跳至第</label>
         <input id="jumpInput" type="number" min="0" step="1" placeholder="0" inputmode="numeric">
         <label>手</label>
-        <button id="btnJump" type="button">Go</button>
+        <button id="btnJump" type="button">定位</button>
       </div>
 
       <button class="tb-btn" id="btnLoadDemo" title="加载一份 4 手的示例棋谱">
@@ -623,7 +626,7 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
   <!-- 使用提示 -->
   <section class="hint-section">
     <div class="hint-card">
-      <div class="hint-title">HOW · TO · USE</div>
+      <div class="hint-title">使用说明</div>
       <ul>
         <li>顶部 <b>「打开 SGF 文件」</b>：选择老师微信 / 网盘发来的 .sgf 文件。</li>
         <li>棋盘下方 <b>控制条</b>（BesoGo 原生）：<b>⇤ ⇐ ← → ⇒ ⇥</b> 依次为「跳首 · 后退 10 手 · 后退 · 前进 · 前进 10 手 · 跳尾」。</li>
@@ -701,6 +704,57 @@ input[type="text"],input[type="email"],textarea,select{font-size:max(16px,1rem)}
   }
   // 用 create 而非 autoInit，方便我们后续再 loadRoot 加载棋谱
   besogo.create(boardEl, options);
+
+  // BesoGo 的控制面板默认带英文 title 和信息字段，这里统一成中文，
+  // 保留开源库的棋盘与变化树逻辑，只替换页面呈现和辅助技术文本。
+  var BESOGO_ZH = {
+    'First node': '跳到首手',
+    'Jump back': '后退十手',
+    'Previous node': '上一手',
+    'Next node': '下一手',
+    'Jump forward': '前进十手',
+    'Last node': '跳到末手',
+    'Previous sibling': '上一分支',
+    'Next sibling': '下一分支',
+    'Variants: [child]/sibling': '切换变化分支',
+    'Variants: [show]/hide': '显示或隐藏变化',
+    'Toggle coordinates': '显示或隐藏坐标',
+    'White captures': '白方提子数',
+    'Black captures': '黑方提子数',
+    'Show/hide game info': '显示或隐藏棋局信息',
+    'Edit Info': '编辑棋局信息',
+    'Edit game info': '编辑棋局信息',
+    'Comment': '编辑注释',
+    'Edit comment': '编辑注释',
+    'Info': '棋局信息',
+    'Komi': '贴目',
+    'Date': '日期',
+    'White Player': '白方棋手',
+    'Black Player': '黑方棋手',
+    'White Rank': '白方段位',
+    'Black Rank': '黑方段位'
+  };
+  function localizeBesogo() {
+    var root = document.getElementById('board');
+    if (!root) return;
+    root.querySelectorAll('[title], [aria-label]').forEach(function (el) {
+      ['title', 'aria-label'].forEach(function (attr) {
+        var value = el.getAttribute(attr);
+        if (value && BESOGO_ZH[value]) el.setAttribute(attr, BESOGO_ZH[value]);
+      });
+    });
+    root.querySelectorAll('button, input[type="button"], td').forEach(function (el) {
+      var text = (el.textContent || '').trim();
+      if (text && BESOGO_ZH[text] && el.children.length === 0) el.textContent = BESOGO_ZH[text];
+      if (el.tagName === 'BUTTON' && text && BESOGO_ZH[text]) {
+        el.setAttribute('aria-label', BESOGO_ZH[text]);
+        el.setAttribute('title', BESOGO_ZH[text]);
+      }
+    });
+  }
+  localizeBesogo();
+  setTimeout(localizeBesogo, 80);
+  setTimeout(localizeBesogo, 300);
 
   // 默认加载一份示例棋谱（若没有 URL 参数指定 sgf）
   setTimeout(function () {
